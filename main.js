@@ -16276,63 +16276,39 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       link: "\u0646\u0632\u0651\u0644\u0647"
     }
   ];
-  var WEEKS = [
-    {
-      w: 1,
-      lessons: "Teil 1 \xB7 Lektion 01\u201308",
-      gram: "\u0641\u0635\u0644 1\u20132",
-      listen: "\u062D\u0644\u0642\u0629 1\u201313",
-      focus: "\u0646\u0637\u0642\u060C \u062A\u062D\u064A\u0627\u062A\u060C \u0623\u0631\u0642\u0627\u0645 \u0648\u0623\u0633\u0639\u0627\u0631\u060C \u0627\u0644\u0633\u0627\u0639\u0629\u060C \u062A\u0639\u0631\u0651\u0641 \u0628\u0646\u0641\u0633\u0643.",
-      check: "\u0643\u0648\u064A\u0632 \u0643\u0644 \u062F\u0631\u0633 + \u0643\u0648\u064A\u0632 \u0643\u0644 \u0642\u0627\u0639\u062F\u0629."
-    },
-    {
-      w: 2,
-      lessons: "Teil 1 \xB7 Lektion 09\u201316",
-      gram: "\u0641\u0635\u0644 3\u20134",
-      listen: "\u062D\u0644\u0642\u0629 14\u201326",
-      focus: "\u0623\u0633\u0626\u0644\u0629 W\u060C \u0627\u0644\u0645\u0644\u0643\u064A\u0629\u060C \u0627\u0644\u0634\u063A\u0644 \u0648\u0627\u0644\u0633\u0643\u0646\u060C \u062A\u0642\u062F\u064A\u0645 \u0646\u0641\u0633\u0643 \u0643\u0627\u0645\u0644 \u0628\u0635\u0648\u062A \u0639\u0627\u0644\u064A.",
-      check: "\u0633\u062C\u0651\u0644 \u0646\u0641\u0633\u0643 60 \u062B\u0627\u0646\u064A\u0629 \u062A\u0642\u062F\u064A\u0645 \u0648\u0627\u0633\u0645\u0639\u0647."
-    },
-    {
-      w: 3,
-      lessons: "Teil 1 \xB7 Lektion 17\u201324",
-      gram: "\u0641\u0635\u0644 5\u20136",
-      listen: "\u062D\u0644\u0642\u0629 27\u201339",
-      focus: "\u0627\u0644\u0637\u0639\u0627\u0645 \u0648\u0627\u0644\u0634\u0631\u0627\u0621\u060C \u0627\u0644\u0623\u0643\u0648\u0632\u0627\u062A\u064A\u0641\u060C \u0627\u0644\u0623\u0648\u0644 \u0641\u064A \u0627\u0644\u0645\u0627\u0636\u064A.",
-      check: "\u0627\u0639\u0645\u0644 H\xF6ren + Lesen \u0645\u0646 Modellsatz \u0645\u0646 \u063A\u064A\u0631 \u0623\u064A \u0645\u0633\u0627\u0639\u062F\u0629\u060C \u0648\u0633\u062C\u0651\u0644 \u0627\u0644\u0646\u062A\u064A\u062C\u0629."
-    },
-    {
-      w: 4,
-      lessons: "Teil 2 \xB7 Lektion 01\u201308",
-      gram: "\u0641\u0635\u0644 7\u20138",
-      listen: "\u062D\u0644\u0642\u0629 40\u201352",
-      focus: "\u0643\u062A\u0627\u0628\u0629 \u0627\u0644\u0641\u0648\u0631\u0645 \u0648\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u064030 \u0643\u0644\u0645\u0629. \u0643\u0644 \u0631\u0633\u0627\u0644\u0629 \u062A\u0643\u062A\u0628\u0647\u0627 \u0639\u062F\u0651\u064A \u0639\u0644\u0649 \u0627\u0644\u06403 \u0646\u0642\u0627\u0637.",
-      check: "\u0627\u0643\u062A\u0628 \u0641\u0648\u0631\u0645 + \u0631\u0633\u0627\u0644\u062A\u064A\u0646 \u0648\u062E\u0644\u064A \u062D\u062F \u064A\u0635\u062D\u062D\u0647\u0645 \u0623\u0648 \u0631\u0627\u062C\u0639\u0647\u0645 \u0628\u0646\u0641\u0633\u0643 \u0639\u0644\u0649 \u0627\u0644\u0634\u0643\u0644."
-    },
-    {
-      w: 5,
-      lessons: "Teil 2 \xB7 Lektion 09\u201316",
-      gram: "\u0641\u0635\u0644 9\u201310",
-      listen: "\u062D\u0644\u0642\u0629 53\u201365",
-      focus: "\u0627\u0644\u0643\u0644\u0627\u0645: Teil 2 (\u0623\u0633\u0626\u0644\u0629) \u0648Teil 3 (\u0637\u0644\u0628\u0627\u062A). \u0627\u062A\u0643\u0644\u0645 \u0628\u0635\u0648\u062A \u0639\u0627\u0644\u064A \u0645\u0634 \u0641\u064A \u062F\u0645\u0627\u063A\u0643.",
-      check: "\u0633\u062C\u0651\u0644 Teil 1 + 2 + 3 \u0645\u0631\u0629 \u0643\u0627\u0645\u0644\u0629."
-    },
-    {
-      w: 6,
-      lessons: "Teil 2 \xB7 Lektion 17\u201324",
-      gram: "\u0641\u0635\u0644 11\u201312",
-      listen: "\u062D\u0644\u0642\u0629 66\u201376",
-      focus: "\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621 \u0628\u0633\u060C \u0648\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A \u0627\u0644\u0643\u0627\u0645\u0644\u0629.",
-      check: "Modellsatz \u0643\u0627\u0645\u0644 + \xDCbungssatz 01 + 02. \u0644\u0627\u0632\u0645 60 \u0645\u0646 100 \u0641\u064A \u0643\u0644 \u0648\u0627\u062D\u062F."
-    }
-  ];
+    var DAYS24 = [
+    { id: "d1", title: "يوم 1 · Kap 1a", l1: "Lektion 1–2 · Teil 1", l2: "180 كلمة جديدة", l3: "Konjugation der Verben + Personalpronomen", l4: "استماع ⁦1–4⁩ · قراءة 1", l5: "فيديو 1 · ⁦3:21⁩" },
+    { id: "d2", title: "يوم 2 · Kap 1b", l1: "Lektion 3–4 · Teil 1", l2: "154 كلمة جديدة", l3: "Satzbau: Aussagesatz + Fragen", l4: "استماع ⁦5–8⁩ · كتابة 1", l5: "فيديو 2 · ⁦2:35⁩" },
+    { id: "d3", title: "يوم 3 · Kap 2a", l1: "Lektion 5–6 · Teil 1", l2: "154 كلمة جديدة", l3: "Bestimmter Artikel: der, die, das + Unbestimmter und negativer Artikel", l4: "استماع ⁦9–12⁩ · قراءة 2", l5: "فيديو 3 · ⁦2:49⁩" },
+    { id: "d4", title: "يوم 4 · Kap 2b", l1: "Lektion 7–8 · Teil 1", l2: "92 كلمة جديدة", l3: "Possessivartikel + Nomen: Plural", l4: "استماع ⁦13–16⁩ · كتابة 2", l5: "فيديو 4 · ⁦3:53⁩" },
+    { id: "d5", title: "يوم 5 · Kap 3a", l1: "Lektion 9–10 · Teil 1", l2: "171 كلمة جديدة", l3: "Nomen und Artikel: Akkusativ + Verben: möchte", l4: "استماع ⁦17–20⁩ · قراءة 3", l5: "فيديو 5 · ⁦3:16⁩" },
+    { id: "d6", title: "يوم 6 · Kap 3b", l1: "Lektion 11–12 · Teil 1", l2: "124 كلمة جديدة", l3: "Satzbau: Angaben im Satz + Präteritum von sein: war", l4: "استماع ⁦21–24⁩ · كتابة 3", l5: "فيديو 6 · ⁦3:14⁩" },
+    { id: "d7", title: "يوم 7 · Kap 4a", l1: "Lektion 13–14 · Teil 1", l2: "95 كلمة جديدة", l3: "Verben: können + trennbare Verben", l4: "استماع ⁦25–28⁩ · قراءة 4", l5: "فيديو 7 · ⁦3:15⁩" },
+    { id: "d8", title: "يوم 8 · Kap 4b", l1: "Lektion 15–16 · Teil 1", l2: "136 كلمة جديدة", l3: "Satzklammer mit Modalverben + Temporalangaben", l4: "استماع ⁦29–32⁩ · كتابة 4", l5: "فيديو 8 · ⁦3:02⁩" },
+    { id: "d9", title: "يوم 9 · Kap 5a", l1: "Lektion 17–18 · Teil 1", l2: "171 كلمة جديدة", l3: "Verben: mögen + Komposita", l4: "استماع ⁦33–36⁩ · قراءة 5", l5: "فيديو 9 · ⁦2:43⁩" },
+    { id: "d10", title: "يوم 10 · Kap 5b", l1: "Lektion 19–20 · Teil 1", l2: "73 كلمة جديدة", l3: "Nomen mit Adjektiven ohne Artikel + Negation: nicht und kein", l4: "استماع ⁦37–40⁩ · كتابة 5", l5: "فيديو 10 · ⁦2:55⁩" },
+    { id: "d11", title: "يوم 11 · Kap 6a", l1: "Lektion 21–22 · Teil 1", l2: "136 كلمة جديدة", l3: "Verben: Perfekt mit haben und sein + Partizip II", l4: "استماع ⁦41–43⁩ · قراءة 6", l5: "فيديو 11 · ⁦3:08⁩" },
+    { id: "d12", title: "يوم 12 · Kap 6b", l1: "Lektion 23–24 · Teil 1", l2: "143 كلمة جديدة", l3: "Präteritum von haben: hatte + Satzverbindungen: und", l4: "استماع ⁦44–46⁩ · كتابة 6", l5: "فيديو 12 · ⁦2:37⁩" },
+    { id: "d13", title: "يوم 13 · Kap 7a", l1: "Lektion 1–2 · Teil 2", l2: "58 كلمة جديدة", l3: "Nomen und Artikel: Dativ + Possessivartikel im Dativ", l4: "استماع ⁦47–49⁩ · قراءة 7", l5: "فيديو 13 · ⁦2:58⁩" },
+    { id: "d14", title: "يوم 14 · Kap 7b", l1: "Lektion 3–4 · Teil 2", l2: "148 كلمة جديدة", l3: "Lokalangaben: Richtungen + Verben: wollen", l4: "استماع ⁦50–52⁩ · كتابة 7", l5: "فيديو 14 · ⁦2:48⁩" },
+    { id: "d15", title: "يوم 15 · Kap 8a", l1: "Lektion 5–6 · Teil 2", l2: "142 كلمة جديدة", l3: "Satzverbindungen: denn + Deklination Nominativ und Akkusativ + Adjektive: Komparativ", l4: "استماع ⁦53–55⁩ · قراءة 8", l5: "فيديو 15 · ⁦2:36⁩" },
+    { id: "d16", title: "يوم 16 · Kap 8b", l1: "Lektion 7–8 · Teil 2", l2: "91 كلمة جديدة", l3: "Verben: müssen + Frage- und Demonstrativartikel", l4: "استماع ⁦56–58⁩ · كتابة 8", l5: "فيديو 16 · ⁦2:50⁩" },
+    { id: "d17", title: "يوم 17 · Kap 9a", l1: "Lektion 9–10 · Teil 2", l2: "126 كلمة جديدة", l3: "Ordnungszahlen + Personalpronomen im Akkusativ", l4: "استماع ⁦59–61⁩ · قراءة 9", l5: "فيديو 17 · ⁦3:14⁩" },
+    { id: "d18", title: "يوم 18 · Kap 9b", l1: "Lektion 11–12 · Teil 2", l2: "156 كلمة جديدة", l3: "Temporalangaben: Termine", l4: "استماع ⁦62–64⁩ · كتابة 9", l5: "فيديو 18 · ⁦2:32⁩" },
+    { id: "d19", title: "يوم 19 · Kap 10a", l1: "Lektion 13–14 · Teil 2", l2: "78 كلمة جديدة", l3: "Verben: sollen + Imperativ", l4: "استماع ⁦65–67⁩ · قراءة 10", l5: "فيديو 19 · ⁦2:30⁩" },
+    { id: "d20", title: "يوم 20 · Kap 10b", l1: "Lektion 15–16 · Teil 2", l2: "120 كلمة جديدة", l3: "Satzverbindungen: oder, aber", l4: "استماع ⁦68–70⁩ · كتابة 10", l5: "فيديو 20 · ⁦3:21⁩" },
+    { id: "d21", title: "يوم 21 · Kap 11a", l1: "Lektion 17–18 · Teil 2", l2: "97 كلمة جديدة", l3: "Adjektive: Superlativ + Lokalangaben: Ortsangaben", l4: "استماع ⁦71–73⁩ · قراءة 11", l5: "فيديو 21 · ⁦3:28⁩" },
+    { id: "d22", title: "يوم 22 · Kap 11b", l1: "Lektion 19–20 · Teil 2", l2: "84 كلمة جديدة", l3: "Verben: dürfen + Personalpronomen im Dativ", l4: "استماع ⁦74–76⁩ · كتابة 11", l5: "فيديو 22 · ⁦3:09⁩" },
+    { id: "d23", title: "يوم 23 · Kap 12a", l1: "Lektion 21–22 · Teil 2", l2: "102 كلمة جديدة", l3: "Verben: werden + Präteritum der Modalverben", l4: "Modellsatz: Hören + Lesen · قراءة 12", l5: "فيديو 23 · ⁦2:22⁩" },
+    { id: "d24", title: "يوم 24 · Kap 12b", l1: "Lektion 23–24 · Teil 2", l2: "124 كلمة جديدة", l3: "Gesamtwiederholung: Sätze bauen", l4: "Modellsatz: Schreiben + Sprechen · كتابة 12", l5: "فيديو 24 · ⁦2:13⁩" },
+  ];;
   var DAY_SPLIT = [
-    ["45 \u062F", "\u0643\u0644\u0645\u0627\u062A: \u062F\u0631\u0633 \u062C\u062F\u064A\u062F + \u0643\u0631\u0648\u062A + \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0635\u0639\u0628\u0629 \u2605"],
-    ["45 \u062F", "\u0642\u0648\u0627\u0639\u062F: \u0642\u0627\u0639\u062F\u0629 \u0623\u0648 \u0627\u062A\u0646\u064A\u0646 + \u0627\u0644\u0643\u0648\u064A\u0632 \u0628\u062A\u0627\u0639\u0647\u0645"],
-    ["45 \u062F", "\u0627\u0633\u062A\u0645\u0627\u0639: 4 \u0623\u0648 5 \u062D\u0644\u0642\u0627\u062A + \u0623\u0633\u0626\u0644\u062A\u0647\u0645"],
-    ["30 \u062F", "\u0643\u062A\u0627\u0628\u0629 \u0623\u0648 \u0643\u0644\u0627\u0645 (\u0628\u064A\u062A\u0628\u0627\u062F\u0644\u0648\u0627 \u064A\u0648\u0645 \u0628\u064A\u0648\u0645)"],
-    ["15 \u062F", "\u0645\u0631\u0627\u062C\u0639\u0629: \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0644\u064A \u063A\u0644\u0637\u062A \u0641\u064A\u0647\u0627 \u0628\u0633"]
-  ];
+    ["70 د", "فيديو الشرح: درس اليوم، شغّله على 2x واللي فاهمه عدّيه"],
+    ["50 د", "كلمات: درسين + الكلمات الصعبة ★"],
+    ["25 د", "قواعد: قاعدتين + الكويز بتاعهم"],
+    ["20 د", "استماع: 3 حلقات + أسئلتهم"],
+    ["15 د", "قراءة أو كتابة (بالتبادل)"]
+  ];;
 
   // src/App.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
@@ -17212,6 +17188,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function PlanView({ d, gd: gd2, ld: ld2, pd: pd2, known, open }) {
     const st3 = planStats(d.done, gd2.set, ld2.set, pd2.set);
     const tick = (id2) => pd2.toggleTo(id2, !pd2.set.has(id2));
+    const dayDone = DAYS24.filter((x) => pd2.set.has(x.id)).length;
     const nextLesson = lessons.find((l2) => !d.done.has(l2.file)) || null;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-quiz vk-prog vk-plan", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-plan-h", children: [
@@ -17231,6 +17208,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " \xB7 Teil ",
         nextLesson.teil
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h3", { className: "vk-plan-sec", children: "خطة 24 يوم: فيديو شرح + درسين كلمات كل يوم" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "24 يوم × 3 ساعات = 72 ساعة. كل يوم: درس فيديو واحد + درسين كلمات + قواعد اليوم + استماع + قراءة أو كتابة. علّم على اليوم لما تخلصه، والنسبة بتتحسب لوحدها." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+        PlanStep,
+        {
+          title: "أيام خلصتها",
+          num: `${dayDone}/24`,
+          frac: dayDone / 24,
+          body: dayDone >= 24 ? "خلصت الـ24 يوم. اعمل Modellsatz كامل في قعدة واحدة قبل ما تحجز الامتحان." : "اليوم اللي بعده: " + (DAYS24.find((x) => !pd2.set.has(x.id)) || {}).title
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: "8px", marginTop: "10px" }, children: DAYS24.map((d24) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(PlanTick, { id: d24.id, title: d24.title, on: pd2.set.has(d24.id), tick, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-plan-fmt", children: d24.l1 }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-plan-fmt", children: d24.l2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-plan-fmt", children: d24.l3 }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-plan-fmt", children: d24.l4 }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-plan-fmt", children: d24.l5 })
+      ] }, d24.id)) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h3", { className: "vk-plan-sec", children: "1 \xB7 \u0627\u0644\u0623\u0633\u0627\u0633: \u0627\u0644\u0643\u062A\u0627\u0628 \u0643\u0644\u0647" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
         PlanStep,
@@ -17238,7 +17233,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           title: "\u0627\u0644\u062F\u0631\u0648\u0633",
           num: `${st3.lessonsDone}/${lessons.length}`,
           frac: st3.lessonsDone / lessons.length,
-          body: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: "\u0643\u0644 Netzwerk neu A1: 12 Kapitel \u0641\u064A \u0627\u0644\u0645\u0648\u0642\u0639. \u062E\u0644\u0635 \u0627\u0644\u062F\u0631\u0633 \u0648\u0643\u0648\u064A\u0632\u0647." })
+          body: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: "كلمات Netzwerk neu A1 من ملفك + شرح Spektrum Deutsch A1+. 12 Kapitel، خلص الدرس وكويزه." })
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
@@ -17281,27 +17276,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " \u2190"
         ] })
       ] }, m.id)),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h3", { className: "vk-plan-sec", children: "\u0623\u0633\u0631\u0639 \u0637\u0631\u064A\u0642: 6 \u0623\u0633\u0627\u0628\u064A\u0639" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "Goethe \u0628\u064A\u0642\u0648\u0644 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0645\u062D\u062A\u0627\u062C \u0645\u0646 80 \u0644\u0640200 \u0648\u062D\u062F\u0629 (\u0627\u0644\u0648\u062D\u062F\u0629 45 \u062F\u0642\u064A\u0642\u0629)\u060C \u064A\u0639\u0646\u064A \u0645\u0646 60 \u0644\u0640150 \u0633\u0627\u0639\u0629. \u0627\u0644\u062E\u0637\u0629 \u062F\u064A 6 \u0623\u0633\u0627\u0628\u064A\u0639 \xD7 6 \u0623\u064A\u0627\u0645 \xD7 3 \u0633\u0627\u0639\u0627\u062A = 108 \u0633\u0627\u0639\u0629\u060C \u0641\u064A \u0648\u0633\u0637 \u0627\u0644\u0645\u062F\u0649. \u0644\u0648 \u0639\u0646\u062F\u0643 4 \u0633\u0627\u0639\u0627\u062A \u0641\u064A \u0627\u0644\u064A\u0648\u0645: 5 \u0623\u0633\u0627\u0628\u064A\u0639. \u0623\u0642\u0644 \u0645\u0646 60 \u0633\u0627\u0639\u0629 \u0645\u0639\u0646\u0627\u0647\u0627 \u0625\u0646\u0643 \u062A\u062D\u062A \u0627\u0644\u062D\u062F \u0627\u0644\u0644\u064A Goethe \u0646\u0641\u0633\u0647 \u0628\u064A\u0642\u0648\u0644\u0647." }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-plan-weeks", children: WEEKS.map((w2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-plan-week", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
-          "\u0623\u0633\u0628\u0648\u0639 ",
-          w2.w
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("strong", { children: w2.lessons }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
-            w2.gram,
-            " \xB7 \u0627\u0633\u062A\u0645\u0627\u0639 ",
-            w2.listen
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: w2.focus }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
-            "\u2714 ",
-            w2.check
-          ] })
-        ] })
-      ] }, w2.w)) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h3", { className: "vk-plan-sec", children: "\u064A\u0648\u0645\u0643 \u0641\u064A 3 \u0633\u0627\u0639\u0627\u062A" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-plan-weeks", children: DAY_SPLIT.map(([t, what]) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-plan-week", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: t }),
