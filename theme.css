@@ -8,50 +8,32 @@
   --g-bg-strong: rgba(255, 255, 255, 0.80);
   --g-border: rgba(255, 255, 255, 0.75);
   --g-border-soft: rgba(255, 255, 255, 0.55);
-  --g-shadow: 0 10px 30px rgba(49, 46, 129, 0.10), 0 2px 8px rgba(49, 46, 129, 0.06);
-  --g-shadow-sm: 0 6px 18px rgba(49, 46, 129, 0.08);
+  --g-shadow: 0 6px 16px rgba(49, 46, 129, 0.10);
+  --g-shadow-sm: 0 2px 6px rgba(49, 46, 129, 0.10);
   --g-ink: #1b1b28;
   --g-ink-2: #4b4b60;
   --g-accent-a: #6366f1;
   --g-accent-b: #8b5cf6;
 }
 
-/* ---------- backdrop ---------- */
+/* ---------- backdrop ----------
+   One static background on the (already fixed) body instead of two
+   full-screen fixed pseudo-element layers: same picture, fewer layers to
+   composite on every scroll frame. */
 html,
 body {
-  background: #eef1ff;
-}
-
-body {
-  color: var(--g-ink);
-}
-
-/* calm backdrop, fixed behind everything */
-#root::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
   background:
+    radial-gradient(closest-side, rgba(129, 140, 248, 0.19), rgba(129, 140, 248, 0.08) 45%, rgba(129, 140, 248, 0) 100%) 12% 18% / 320px 320px no-repeat,
+    radial-gradient(closest-side, rgba(244, 114, 182, 0.15), rgba(244, 114, 182, 0.06) 45%, rgba(244, 114, 182, 0) 100%) 92% 40% / 300px 300px no-repeat,
+    radial-gradient(closest-side, rgba(45, 212, 191, 0.13), rgba(45, 212, 191, 0.05) 45%, rgba(45, 212, 191, 0) 100%) 78% 92% / 340px 340px no-repeat,
     radial-gradient(900px 620px at 12% -10%, #e8e9f6 0%, rgba(232, 233, 246, 0) 62%),
     radial-gradient(760px 560px at 100% 0%, #f3e9f0 0%, rgba(243, 233, 240, 0) 60%),
     radial-gradient(820px 700px at 100% 70%, #e6eef2 0%, rgba(230, 238, 242, 0) 62%),
     linear-gradient(170deg, #fbfafc 0%, #f4f5fa 50%, #faf7f9 100%);
 }
 
-/* faint colour orbs for depth */
-#root::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  background:
-    radial-gradient(closest-side, rgba(129, 140, 248, 0.55), rgba(129, 140, 248, 0.22) 45%, rgba(129, 140, 248, 0) 100%) 12% 18% / 320px 320px no-repeat,
-    radial-gradient(closest-side, rgba(244, 114, 182, 0.42), rgba(244, 114, 182, 0.17) 45%, rgba(244, 114, 182, 0) 100%) 92% 40% / 300px 300px no-repeat,
-    radial-gradient(closest-side, rgba(45, 212, 191, 0.38), rgba(45, 212, 191, 0.15) 45%, rgba(45, 212, 191, 0) 100%) 78% 92% / 340px 340px no-repeat;
+body {
+  color: var(--g-ink);
 }
 
 #root {
@@ -80,6 +62,9 @@ body {
 }
 
 /* ---------- shared glass surface ----------
+   Shadows are one layer with a small blur. The earlier version used two
+   layers with 30px/18px blur on 62 surfaces of the home screen; on a phone
+   that is a lot of fill rate for depth you can barely see at 390px wide.
    Frosted look is done with translucent fill + light border + soft shadow
    only. No backdrop-filter: it put a live blur layer on every card, tile and
    button (62 of them on the home screen), so each scroll frame re-blurred the
@@ -174,7 +159,7 @@ body {
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.94), rgba(139, 92, 246, 0.94));
   border-color: rgba(255, 255, 255, 0.5);
   color: #fff;
-  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .vk-sections button.is-on small {
@@ -192,7 +177,7 @@ body {
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.94), rgba(139, 92, 246, 0.94));
   border-color: rgba(255, 255, 255, 0.5);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 0 5px 14px rgba(99, 102, 241, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 /* ---------- daily goal card ---------- */
@@ -254,7 +239,7 @@ body {
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(139, 92, 246, 0.95));
   color: #fff;
   border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .vk-tile.is-on .vk-tile-n,
