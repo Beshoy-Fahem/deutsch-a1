@@ -4,14 +4,12 @@
    ==================================================================== */
 
 :root {
-  --g-bg: rgba(255, 255, 255, 0.55);
-  --g-bg-strong: rgba(255, 255, 255, 0.72);
+  --g-bg: rgba(255, 255, 255, 0.62);
+  --g-bg-strong: rgba(255, 255, 255, 0.80);
   --g-border: rgba(255, 255, 255, 0.75);
   --g-border-soft: rgba(255, 255, 255, 0.55);
   --g-shadow: 0 10px 30px rgba(49, 46, 129, 0.10), 0 2px 8px rgba(49, 46, 129, 0.06);
   --g-shadow-sm: 0 6px 18px rgba(49, 46, 129, 0.08);
-  --g-blur: blur(18px) saturate(165%);
-  --g-blur-sm: blur(12px) saturate(160%);
   --g-ink: #1b1b28;
   --g-ink-2: #4b4b60;
   --g-accent-a: #6366f1;
@@ -51,10 +49,9 @@ body {
   pointer-events: none;
   opacity: 0.35;
   background:
-    radial-gradient(closest-side, rgba(129, 140, 248, 0.55), rgba(129, 140, 248, 0) 100%) 12% 18% / 320px 320px no-repeat,
-    radial-gradient(closest-side, rgba(244, 114, 182, 0.42), rgba(244, 114, 182, 0) 100%) 92% 40% / 300px 300px no-repeat,
-    radial-gradient(closest-side, rgba(45, 212, 191, 0.38), rgba(45, 212, 191, 0) 100%) 78% 92% / 340px 340px no-repeat;
-  filter: blur(12px);
+    radial-gradient(closest-side, rgba(129, 140, 248, 0.55), rgba(129, 140, 248, 0.22) 45%, rgba(129, 140, 248, 0) 100%) 12% 18% / 320px 320px no-repeat,
+    radial-gradient(closest-side, rgba(244, 114, 182, 0.42), rgba(244, 114, 182, 0.17) 45%, rgba(244, 114, 182, 0) 100%) 92% 40% / 300px 300px no-repeat,
+    radial-gradient(closest-side, rgba(45, 212, 191, 0.38), rgba(45, 212, 191, 0.15) 45%, rgba(45, 212, 191, 0) 100%) 78% 92% / 340px 340px no-repeat;
 }
 
 #root {
@@ -82,7 +79,13 @@ body {
   color: var(--g-ink-2);
 }
 
-/* ---------- shared glass surface ---------- */
+/* ---------- shared glass surface ----------
+   Frosted look is done with translucent fill + light border + soft shadow
+   only. No backdrop-filter: it put a live blur layer on every card, tile and
+   button (62 of them on the home screen), so each scroll frame re-blurred the
+   whole backdrop and the page crawled on phones. The backdrop behind these
+   surfaces is a smooth, fixed gradient, so dropping the blur looks the same
+   and scrolls at full speed. */
 .vk-planbar,
 .vk-daily,
 .vk-search,
@@ -111,8 +114,6 @@ body {
 .vk-donebox,
 .vk-grule-n,
 .vk-badge {
-  -webkit-backdrop-filter: var(--g-blur);
-  backdrop-filter: var(--g-blur);
   border: 1px solid var(--g-border);
   box-shadow: var(--g-shadow);
 }
