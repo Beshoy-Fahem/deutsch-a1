@@ -16320,33 +16320,116 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function countOf(l2) {
     return Object.values(l2.nouns).reduce((n, a) => n + a.length, 0) + l2.sections.reduce((n, s) => n + s.items.length, 0);
   }
+  // --- playback speed (a1) ---
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+  var speedRate = 1;
+  var speedLoaded = false;
+  function a1GetRate() {
+    return speedRate;
+  }
+  function a1ApplyRate(a) {
+    if (!a) return;
+    try {
+      a.playbackRate = speedRate;
+    } catch {
+    }
+    try {
+      a.preservesPitch = true;
+    } catch {
+    }
+    try {
+      a.mozPreservesPitch = true;
+    } catch {
+    }
+    try {
+      a.webkitPreservesPitch = true;
+    } catch {
+    }
+  }
+  function a1SetRate(r) {
+    var v = Number(r);
+    if (!isFinite(v) || v < 0.5 || v > 2.5) return;
+    speedRate = v;
+    try {
+      var f2 = window.instinctFile;
+      if (f2 && f2.request) f2.request("local.write", { key: "speed", value: String(v) });
+    } catch {
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("a1-speed", { detail: v }));
+    } catch {
+    }
+  }
+  function a1LoadRate() {
+    if (speedLoaded) return;
+    speedLoaded = true;
+    try {
+      var f2 = window.instinctFile;
+      if (!f2 || !f2.request) return;
+      f2.request("local.read", { key: "speed" }).then(function (r) {
+        var v = r && r.value != null ? parseFloat(r.value) : NaN;
+        if (isFinite(v) && v >= 0.5 && v <= 2.5) {
+          speedRate = v;
+          try {
+            window.dispatchEvent(new CustomEvent("a1-speed", { detail: v }));
+          } catch {
+          }
+        }
+      });
+    } catch {
+    }
+  }
+  function useSpeed() {
+    const [rate, setRate] = (0, import_react31.useState)(a1GetRate());
+    (0, import_react31.useEffect)(() => {
+      a1LoadRate();
+      setRate(a1GetRate());
+      const h2 = (e2) => setRate(e2.detail);
+      window.addEventListener("a1-speed", h2);
+      return () => window.removeEventListener("a1-speed", h2);
+    }, []);
+    return [rate, a1SetRate];
+  }
+  function SpeedBar() {
+    const [rate, setRate] = useSpeed();
+    const chips = SPEEDS.map((s) => {
+      const on2 = Math.abs(rate - s) < 0.001;
+      return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: on2 ? "is-on" : "", "aria-pressed": on2, onClick: () => setRate(s), children: s + "\u00D7" }, s);
+    });
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-speed", role: "group", "aria-label": "\u0633\u0631\u0639\u0629 \u0627\u0644\u0635\u0648\u062A", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-speed-l", children: "\u0627\u0644\u0633\u0631\u0639\u0629" }),
+      ...chips
+    ] });
+  }
   function usePlayer() {
-    const ctxRef = (0, import_react31.useRef)(null);
-    const buffers = (0, import_react31.useRef)(/* @__PURE__ */ new Map());
-    const pending = (0, import_react31.useRef)(/* @__PURE__ */ new Map());
+    const els = (0, import_react31.useRef)(/* @__PURE__ */ new Map());
     const srcRef = (0, import_react31.useRef)(null);
+    const elRef = (0, import_react31.useRef)(null);
     const token = (0, import_react31.useRef)(0);
-    const peakRef = (0, import_react31.useRef)(0);
     const [playing, setPlaying] = (0, import_react31.useState)(null);
     const [error, setError] = (0, import_react31.useState)(null);
-    const dbg = (patch) => {
-      if (typeof window !== "undefined") {
-        const v = Object.assign(window.__vk || {}, patch, {
-          ctxState: ctxRef.current ? ctxRef.current.state : "none",
-          decoded: buffers.current.size
-        });
-        window.__vk = v;
-        try {
-          document.documentElement.setAttribute("data-vk", JSON.stringify(v));
-        } catch {
-        }
+    const getEl = (clipId) => {
+      if (!clipId || !clipsIndex[clipId]) return null;
+      let a = els.current.get(clipId);
+      if (!a) {
+        a = new Audio("audio/clips/" + encodeURIComponent(clipId) + ".mp3");
+        a.preload = "auto";
+        a1ApplyRate(a);
+        els.current.set(clipId, a);
       }
+      return a;
     };
     const stopAll = () => {
       token.current++;
+      if (elRef.current) {
+        try {
+          elRef.current.pause();
+        } catch {
+        }
+        elRef.current = null;
+      }
       if (srcRef.current) {
         try {
-          srcRef.current.onended = null;
           srcRef.current.stop();
         } catch {
         }
@@ -16355,51 +16438,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setPlaying(null);
     };
     (0, import_react31.useEffect)(() => () => {
-      if (srcRef.current) {
+      if (elRef.current) {
         try {
-          srcRef.current.stop();
+          elRef.current.pause();
         } catch {
         }
       }
     }, []);
-    const ensureCtx = async () => {
-      if (!ctxRef.current) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        ctxRef.current = new AC();
-      }
-      if (ctxRef.current.state === "suspended") {
-        try {
-          await ctxRef.current.resume();
-        } catch {
-        }
-      }
-      return ctxRef.current;
-    };
-    const getBuffer = (clipId) => {
-      const cached = buffers.current.get(clipId);
-      if (cached) return Promise.resolve(cached);
-      let p = pending.current.get(clipId);
-      if (!p) {
-        p = (async () => {
-          try {
-            const range = clipsIndex[clipId];
-            if (!range) return null;
-            const ctx = await ensureCtx();
-            const bytes = new Uint8Array(await (await fetch("audio/clips/" + encodeURIComponent(clipId) + ".mp3")).arrayBuffer());
-            const buf = await ctx.decodeAudioData(bytes.buffer);
-            buffers.current.set(clipId, buf);
-            return buf;
-          } catch {
-            return null;
-          }
-        })();
-        pending.current.set(clipId, p);
-        p.then((b) => {
-          if (!b) pending.current.delete(clipId);
-        });
-      }
-      return p;
-    };
+    (0, import_react31.useEffect)(() => {
+      const onRate = () => {
+        if (elRef.current) a1ApplyRate(elRef.current);
+      };
+      window.addEventListener("a1-speed", onRate);
+      return () => window.removeEventListener("a1-speed", onRate);
+    }, []);
     const prepare = (l2) => {
       stopAll();
       setError(null);
@@ -16409,69 +16461,55 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       for (const s of l2.sections) for (const it3 of s.items) ids.push(it3.k);
       window.setTimeout(() => {
         ids.forEach((id2) => {
-          getBuffer(id2);
+          getEl(id2);
         });
       }, 50);
     };
     const play = (clipId, domId) => {
-      const my = ++token.current;
-      if (srcRef.current) {
+      stopAll();
+      const my = token.current;
+      setError(null);
+      const run = async () => {
+        const a = getEl(clipId);
+        if (!a) throw new Error("NoAudio");
+        a1ApplyRate(a);
         try {
-          srcRef.current.onended = null;
-          srcRef.current.stop();
+          a.currentTime = 0;
         } catch {
         }
-        srcRef.current = null;
-      }
-      setError(null);
-      peakRef.current = 0;
-      dbg({ action: "tap", clip: clipId, peak: 0 });
-      const run = async () => {
-        const ctx = await ensureCtx();
-        const buf = await getBuffer(clipId);
-        if (my !== token.current) return;
-        if (!buf) throw new Error("NoAudio");
-        dbg({ mode: "webaudio", duration: buf.duration });
+        elRef.current = a;
         setPlaying(domId);
+        let failed = null;
         await new Promise((resolve) => {
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          const an2 = ctx.createAnalyser();
-          an2.fftSize = 512;
-          src.connect(an2);
-          an2.connect(ctx.destination);
-          srcRef.current = src;
-          const arr = new Uint8Array(an2.fftSize);
-          const iv = window.setInterval(() => {
-            an2.getByteTimeDomainData(arr);
-            let peak = 0;
-            for (let q2 = 0; q2 < arr.length; q2++) {
-              const d = Math.abs(arr[q2] - 128);
-              if (d > peak) peak = d;
-            }
-            if (peak > peakRef.current) {
-              peakRef.current = peak;
-              dbg({ peak });
-            }
-          }, 40);
-          src.onended = () => {
-            window.clearInterval(iv);
-            if (srcRef.current === src) srcRef.current = null;
+          const done = () => {
+            a.onended = null;
+            a.onerror = null;
             resolve();
           };
-          try {
-            src.start(0);
-          } catch {
-            window.clearInterval(iv);
-            resolve();
-          }
+          a.onended = done;
+          a.onerror = done;
+          srcRef.current = {
+            onended: null,
+            stop: () => {
+              try {
+                a.pause();
+              } catch {
+              }
+            }
+          };
+          const pr = a.play();
+          if (pr && pr.catch) pr.catch((e2) => {
+            failed = e2;
+            done();
+          });
         });
+        if (elRef.current === a) elRef.current = null;
         if (my === token.current) setPlaying(null);
+        if (failed) throw failed;
       };
       run().catch((e2) => {
         if (my === token.current) {
           setPlaying(null);
-          dbg({ failed: String(e2 && e2.name) });
           setError("Audio did not play: " + String(e2 && e2.message) + ". Tap again.");
         }
       });
@@ -17546,6 +17584,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ref.current?.pause();
       };
     }, []);
+    (0, import_react31.useEffect)(() => {
+      const onRate = () => {
+        if (ref.current) a1ApplyRate(ref.current);
+      };
+      window.addEventListener("a1-speed", onRate);
+      return () => window.removeEventListener("a1-speed", onRate);
+    }, []);
     const toggle = async () => {
       if (busy) return;
       if (on2 && ref.current) {
@@ -17575,8 +17620,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           a.ontimeupdate = () => {
             if (a.duration) setPct(Math.round(a.currentTime / a.duration * 100));
           };
+          a1ApplyRate(a);
           ref.current = a;
         }
+        if (ref.current) a1ApplyRate(ref.current);
         my.current = ++audioSeq;
         window.dispatchEvent(new Event("vk-audio"));
         await ref.current.play();
@@ -18181,6 +18228,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "Videos" })
           ] })
         ] }),
+        tab !== "videos" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SpeedBar, {}),
         inWords && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-tabs", role: "tablist", children: tabs.map(([t, label]) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", role: "tab", "aria-selected": tab === t, className: tab === t ? "is-on" : "", onClick: () => switchTab(t), children: label }, t)) }),
         tab !== "prog" && tab !== "gram" && tab !== "listen" && tab !== "read" && tab !== "write" && tab !== "videos" && tab !== "plan" && dg.ready && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(DailyBar, { dg }),
         p.error && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-err", role: "alert", children: p.error }),
@@ -18216,7 +18264,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ] }, l2.file)) })
           ] }, t))
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "Words and meanings are from your vocab PDF (Netzwerk A1 list). Grammar, listening, reading and writing are from your own copy of Spektrum Deutsch A1+ (Schubert Verlag): the audio is the book's original CD material, the reading texts and writing tasks are the book's (page numbers shown), and the Arabic explanations, questions, model answers and translations are ours. DW Nicos Weg A1 episodes are linked from DW's YouTube channel. Hard words, progress, lesson ticks, grammar passes, listening passes, reading passes, writing ticks, roadmap ticks and your daily streak are saved in this browser on this device." })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "Words and meanings are from your vocab PDF (Netzwerk A1 list). Grammar, listening, reading and writing are from your own copy of Spektrum Deutsch A1+ (Schubert Verlag): the audio is the book's original CD material, the reading texts and writing tasks are the book's (page numbers shown), and the Arabic explanations, questions, model answers and translations are ours. DW Nicos Weg A1 episodes are linked from DW's YouTube channel. Hard words, progress, lesson ticks, grammar passes, listening passes, reading passes, writing ticks, roadmap ticks, the audio speed and your daily streak are saved in this browser on this device." })
       ] });
     }
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { children: [
@@ -18243,6 +18291,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-go vk-quizbtn", onClick: () => startLessonQuiz(lesson.file), children: "\u0627\u0645\u062A\u062D\u0646 \u0646\u0641\u0633\u0643 \u0641\u064A \u0627\u0644\u062F\u0631\u0633 \u062F\u0647" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SpeedBar, {}),
       p.error && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-err", role: "alert", children: p.error }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LessonView, { l: lesson, p, h: h2 }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LessonDone, { d, file: lesson.file }),

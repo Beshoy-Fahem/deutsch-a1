@@ -6469,3 +6469,47 @@ button.file-compare-head {
   opacity: .7;
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
+
+/* playback speed control */
+.vk-speed {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 12px;
+  padding: 6px;
+  border: 1px solid #eae9ea;
+  border-radius: 12px;
+  background: #fff;
+  direction: rtl;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 2px 8px rgba(31, 36, 48, .06);
+}
+.vk-speed-l {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  font-size: 12px;
+  color: #585254;
+  white-space: nowrap;
+}
+.vk-speed button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 2px;
+  border: 1px solid #eae9ea;
+  border-radius: 9px;
+  background: #fff;
+  color: #251f21;
+  font: inherit;
+  font-size: 13px;
+  direction: ltr;
+  cursor: pointer;
+}
+.vk-speed button.is-on {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+}
