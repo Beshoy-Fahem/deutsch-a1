@@ -72,6 +72,7 @@ body {
    surfaces is a smooth, fixed gradient, so dropping the blur looks the same
    and scrolls at full speed. */
 .vk-planbar,
+.vk-speed,
 .vk-daily,
 .vk-search,
 .vk-sections button,
@@ -101,6 +102,34 @@ body {
 .vk-badge {
   border: 1px solid var(--g-border);
   box-shadow: var(--g-shadow);
+}
+
+/* ---------- playback speed glass bar ---------- */
+.vk-speed {
+  background: var(--g-bg-strong);
+  border-color: var(--g-border);
+  border-radius: 14px;
+  box-shadow: var(--g-shadow);
+  color: var(--g-ink);
+  /* Keep the glass lightweight: translucency and a border, no live backdrop blur. */
+}
+
+.vk-speed-l {
+  color: var(--g-ink-2);
+}
+
+.vk-speed button {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: var(--g-border-soft);
+  border-radius: 10px;
+  color: var(--g-ink);
+}
+
+.vk-speed button.is-on {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.94), rgba(139, 92, 246, 0.94));
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  box-shadow: var(--g-shadow-sm);
 }
 
 /* ---------- plan bar ---------- */
