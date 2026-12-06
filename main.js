@@ -16321,7 +16321,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return Object.values(l2.nouns).reduce((n, a) => n + a.length, 0) + l2.sections.reduce((n, s) => n + s.items.length, 0);
   }
   // --- playback speed (a1) ---
-  var SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
   var speedRate = 1;
   var speedLoaded = false;
   function a1GetRate() {
