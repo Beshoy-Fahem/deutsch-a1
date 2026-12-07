@@ -18272,9 +18272,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         onClick: function () { setExpanded(!expanded); },
         "aria-label": expanded ? "اقفل العرض الكبير" : "اعرض الفيديو كبير",
         style: {
-          position: "absolute", top: 8, left: 8, zIndex: 5, width: 40, height: 40, padding: 0,
-          borderRadius: 10, border: "0", background: "rgba(0,0,0,0.55)", color: "#fff",
-          fontSize: 18, lineHeight: "40px", textAlign: "center", cursor: "pointer"
+          position: "absolute", top: 8, right: 8, zIndex: 5, width: 38, height: 38, padding: 0,
+          borderRadius: 10, border: "0", background: "rgba(0,0,0,0.45)", color: "#fff",
+          fontSize: 17, lineHeight: "38px", textAlign: "center", cursor: "pointer"
         }
       }, expanded ? "✕" : "⛶")
     );
