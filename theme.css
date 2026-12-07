@@ -687,6 +687,8 @@ body {
 
 
 
+
+
 /* ===== dark theme =====================================================
    Same glass system, dark palette. Every surface still uses the token
    set (--g-bg / --g-bg-strong / --g-border / --g-shadow), so cards, tabs
@@ -1048,3 +1050,13 @@ html[data-theme="dark"] .vk-daily-h b,
 html[data-theme="dark"] .vk-streak {
   color: #e8e8f4;
 }
+
+/* the German side of a word row (article + word + plural) is painted per
+   gender in main.css; give each one a light ink that keeps the hue */
+html[data-theme="dark"] .vk-der .vk-de { color: #93c5fd; }
+html[data-theme="dark"] .vk-das .vk-de { color: #fcd34d; }
+html[data-theme="dark"] .vk-die .vk-de { color: #fca5a5; }
+html[data-theme="dark"] .vk-verb .vk-de { color: #6ee7b7; }
+html[data-theme="dark"] .vk-adj .vk-de { color: #c4b5fd; }
+html[data-theme="dark"] .vk-other .vk-de { color: #cbd5e1; }
+html[data-theme="dark"] .vk-noart .vk-de { color: #67e8f9; }
