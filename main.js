@@ -16538,7 +16538,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const plural = pl2.join(",").trim();
     const on2 = p.playing === id2;
     const isHard = h2.hard.has(hk);
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-row", children: [
+    const gInk = /^(der|das|die)(?=\/|\s)/.exec(item.de);
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-row" + (gInk ? " vk-ink-" + gInk[1] : ""), children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-star", "aria-pressed": isHard, "aria-label": isHard ? `Remove ${item.de} from hard words` : `Mark ${item.de} as hard`, onClick: () => h2.toggle(hk), children: isHard ? "\u2605" : "\u2606" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-word" + (on2 ? " is-on" : ""), onClick: () => p.play(item.k, id2), "aria-label": `Play ${item.de}`, children: [
         pics_default[hk] ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "vk-pic", src: pics_default[hk], alt: "" }) : item.e && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-emoji", "aria-hidden": "true", children: item.e }),

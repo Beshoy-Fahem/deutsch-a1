@@ -693,6 +693,8 @@ body {
 
 
 
+
+
 /* ===== dark theme =====================================================
    Same glass system, dark palette. Every surface still uses the token
    set (--g-bg / --g-bg-strong / --g-border / --g-shadow), so cards, tabs
@@ -1064,3 +1066,12 @@ html[data-theme="dark"] .vk-verb .vk-de { color: #6ee7b7; }
 html[data-theme="dark"] .vk-adj .vk-de { color: #c4b5fd; }
 html[data-theme="dark"] .vk-other .vk-de { color: #cbd5e1; }
 html[data-theme="dark"] .vk-noart .vk-de { color: #67e8f9; }
+
+/* a word shown outside its lesson card (starred list, search, quiz mistakes)
+   keeps the colour of its article */
+.vk-ink-der .vk-de { color: #1d4ed8; }
+.vk-ink-das .vk-de { color: #b8860b; }
+.vk-ink-die .vk-de { color: #dc2626; }
+html[data-theme="dark"] .vk-ink-der .vk-de { color: #93c5fd; }
+html[data-theme="dark"] .vk-ink-das .vk-de { color: #fcd34d; }
+html[data-theme="dark"] .vk-ink-die .vk-de { color: #fca5a5; }
