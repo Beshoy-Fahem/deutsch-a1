@@ -585,6 +585,11 @@ body {
   font-weight: 500;
   opacity: 0.9;
 }
+.vk-today .vk-today-t,
+.vk-today small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .vk-bk {
   display: flex;
   flex-direction: column;

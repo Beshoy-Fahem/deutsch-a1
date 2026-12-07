@@ -18359,7 +18359,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     var mn = /Lektion\s+(\d+)/.exec(l);
     var mt = /Teil\s+(\d)/.exec(l);
     var lesson = mn && mt ? lessons.find(function (x) { return x.teil === Number(mt[1]) && x.num === Number(mn[1]); }) : null;
-    var sub = lesson ? "Lektion " + lesson.num + " · Teil " + lesson.teil + (day.l4 ? " · " + day.l4 : "") : "افتح الخطة";
+    var sub = lesson ? "Lektion " + lesson.num + " · Teil " + lesson.teil : "افتح الخطة";
     return A1e("button", {
       type: "button", className: "vk-go vk-today",
       onClick: function () { if (lesson) open(lesson.file); else go("plan"); }
@@ -18440,7 +18440,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const lessonKnown = (l2) => (lessonEntries.get(l2.file) || []).filter((e2) => h2.known.has(e2.key)).length;
     const searching = query.trim().length > 0;
     if (!lesson) {
-      const tabs = [["lessons", "\u0627\u0644\u062F\u0631\u0648\u0633"], ["hard", `\u2605 ${nHard}`], ["flash", "\u0643\u0631\u0648\u062A"], ["quiz", "\u0627\u0645\u062A\u062D\u0627\u0646"], ["prog", "\u062A\u0642\u062F\u0645"], ["rev", nDue > 0 ? "\u0645\u0631\u0627\u062C\u0639\u0629 " + nDue : "\u0645\u0631\u0627\u062C\u0639\u0629"]];
+      const tabs = [["lessons", "\u0627\u0644\u062F\u0631\u0648\u0633"], ["rev", nDue > 0 ? "\u0645\u0631\u0627\u062C\u0639\u0629 " + nDue : "\u0645\u0631\u0627\u062C\u0639\u0629"], ["hard", `\u2605 ${nHard}`], ["flash", "\u0643\u0631\u0648\u062A"], ["quiz", "\u0627\u0645\u062A\u062D\u0627\u0646"], ["prog", "\u062A\u0642\u062F\u0645"]];
       const inWords = tab !== "gram" && tab !== "listen" && tab !== "read" && tab !== "write" && tab !== "videos" && tab !== "plan";
       const pst = planStats(d.done, gd2.set, ld2.set, pd2.set);
       return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { children: [
