@@ -18109,31 +18109,134 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           k3,
           vTopic[k3] ? ` \xB7 ${vTopic[k3]}` : ""
         ] }),
-        videos.filter((v) => v.k === k3).map((v) => {
-          const on2 = vd2.set.has(videoKey(v.n));
-          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-vrow" + (on2 ? " is-done" : ""), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-vcheck", role: "checkbox", "aria-checked": on2, "aria-label": `\u062D\u0644\u0642\u0629 ${v.n}`, disabled: !vd2.ready, onClick: () => vd2.toggleTo(videoKey(v.n), !on2), children: on2 ? "\u2713" : "" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "vk-vlink", href: `https://www.youtube.com/watch?v=${v.yt}&list=PLWOHQCWvXDe0&index=${v.n}`, target: "_blank", rel: "noopener noreferrer", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { dir: "ltr", style: { textAlign: "right" }, children: [
-                "#",
-                v.n,
-                " \xB7 Kapitel ",
-                k3,
-                " \xB7 Teil ",
-                v.teil
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("small", { children: [
-                fmtDur(v.sec),
-                " \xB7 \u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0644\u0642\u0629 \u0639\u0644\u0649 \u064A\u0648\u062A\u064A\u0648\u0628 \u2197"
-              ] })
-            ] })
-          ] }, v.n);
-        })
+        videos.filter((v) => v.k === k3).map((v) => A1e(A1VideoRow, { v: v, k: k3, on: vd2.set.has(videoKey(v.n)), ready: vd2.ready, toggle: function () { vd2.toggleTo(videoKey(v.n), !vd2.set.has(videoKey(v.n))); } }, v.n))
       ] }, k3)),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0627\u0644\u062D\u0644\u0642\u0627\u062A \u0645\u0646 \u0628\u0644\u0627\u064A \u0644\u064A\u0633\u062A \xABSpektrum A1\xBB \u0639\u0644\u0649 \u064A\u0648\u062A\u064A\u0648\u0628. \u0639\u0644\u0651\u0645 \u0639\u0644\u0649 \u0627\u0644\u062D\u0644\u0642\u0629 \u0628\u0639\u062F \u0645\u0627 \u062A\u062E\u0644\u0635\u0647\u0627\u060C \u0648\u0627\u0644\u062A\u0642\u062F\u0645 \u0628\u064A\u062A\u062D\u0641\u0638 \u0641\u064A \u062D\u0633\u0627\u0628\u0643." })
     ] });
   }
   
+
+
+  // ===== Inline YouTube players on the videos tab ==========================
+  // Nothing from YouTube is fetched until he opens the tab and taps one card:
+  // the row renders as a plain card, the IFrame API and the player load on tap.
+  // A video that refuses to embed is caught by the player's error event and
+  // replaced by a note plus the plain YouTube link that is always on the card.
+  var A1_YT = { open: null, subs: [], loading: false, queue: [] };
+
+  function a1YtOpen(n) {
+    A1_YT.open = n;
+    A1_YT.subs.slice().forEach(function (f) { try { f(n); } catch (e) {} });
+  }
+
+  function a1YtLoad(cb) {
+    if (window.YT && window.YT.Player) { cb(null); return; }
+    A1_YT.queue.push(cb);
+    if (A1_YT.loading) return;
+    A1_YT.loading = true;
+    var done = false;
+    var fire = function (err) {
+      if (done) return;
+      done = true;
+      var arr = A1_YT.queue;
+      A1_YT.queue = [];
+      arr.forEach(function (f) { try { f(err); } catch (e) {} });
+    };
+    var sc = document.createElement("script");
+    sc.src = "https://www.youtube.com/iframe_api";
+    sc.async = true;
+    sc.onerror = function () { fire("net"); };
+    document.head.appendChild(sc);
+    var t0 = Date.now();
+    var iv = setInterval(function () {
+      if (window.YT && window.YT.Player) { clearInterval(iv); fire(null); }
+      else if (Date.now() - t0 > 9000) { clearInterval(iv); fire("slow"); }
+    }, 120);
+  }
+
+  function A1VideoRow(props) {
+    var v = props.v, k = props.k, on = props.on, toggle = props.toggle;
+    var st = A1R.useState(A1_YT.open === v.n ? 1 : 0);
+    var mode = st[0], setMode = st[1];
+    var boxRef = A1R.useRef(null);
+    var plRef = A1R.useRef(null);
+
+    var kill = function () {
+      var p = plRef.current;
+      plRef.current = null;
+      if (p) { try { p.destroy(); } catch (e) {} }
+      if (boxRef.current) { try { boxRef.current.innerHTML = ""; } catch (e) {} }
+    };
+
+    A1R.useEffect(function () {
+      var f = function (n) { if (n !== v.n) { kill(); setMode(0); } };
+      A1_YT.subs.push(f);
+      return function () {
+        var i = A1_YT.subs.indexOf(f);
+        if (i >= 0) A1_YT.subs.splice(i, 1);
+        kill();
+      };
+    }, []);
+
+    A1R.useEffect(function () {
+      if (mode !== 1) return;
+      var alive = true;
+      a1YtLoad(function (err) {
+        if (!alive) return;
+        if (err || !boxRef.current) { setMode(3); return; }
+        var host = document.createElement("div");
+        host.className = "a1-vhost";
+        boxRef.current.appendChild(host);
+        try {
+          plRef.current = new window.YT.Player(host, {
+            videoId: v.yt,
+            playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, fs: 1 },
+            events: {
+              onReady: function (e) { try { e.target.playVideo(); } catch (e2) {} if (alive) setMode(2); },
+              onError: function () { kill(); if (alive) setMode(3); }
+            }
+          });
+        } catch (e) { kill(); if (alive) setMode(3); }
+      });
+      return function () { alive = false; };
+    }, [mode]);
+
+    var start = function () { a1YtOpen(v.n); setMode(1); };
+    var stop = function () { kill(); a1YtOpen(null); setMode(0); };
+
+    var pill = mode === 0
+      ? A1e("button", { type: "button", className: "a1-vplay", onClick: start, "aria-label": "شغّل الحلقة هنا" }, "▶ شغّل")
+      : mode === 3 ? null
+      : A1e("button", { type: "button", className: "a1-vplay a1-vclose", onClick: stop, "aria-label": "اقفل المشغل" }, "✕ اقفل");
+
+    return A1e("div", { className: "vk-vrow a1-vrow" + (on ? " is-done" : "") + (mode ? " a1-von" : "") },
+      A1e("div", { className: "a1-vhead" },
+        A1e("button", {
+          type: "button", className: "vk-vcheck", role: "checkbox", "aria-checked": on,
+          "aria-label": "حلقة " + v.n, disabled: !props.ready, onClick: toggle
+        }, on ? "✓" : ""),
+        A1e("a", {
+          className: "vk-vlink",
+          href: "https://www.youtube.com/watch?v=" + v.yt + "&list=PLWOHQCWvXDe0&index=" + v.n,
+          target: "_blank", rel: "noopener noreferrer"
+        },
+          A1e("b", { dir: "ltr", style: { textAlign: "right" } }, "#" + v.n + " · Kapitel " + k + " · Teil " + v.teil),
+          A1e("small", null, fmtDur(v.sec) + " · افتح الحلقة على يوتيوب ↗")
+        ),
+        pill
+      ),
+      mode === 1 || mode === 2
+        ? A1e("div", { className: "a1-vwrap" },
+            A1e("div", { className: "a1-vbox", ref: boxRef }),
+            mode === 1 ? A1e("span", { className: "a1-vload" }, "بيحمّل الحلقة…") : null
+          )
+        : null,
+      mode === 3
+        ? A1e("p", { className: "a1-vfail" }, "الحلقة دي مش بتشتغل جوه الموقع. افتحها على يوتيوب من العنوان فوق ↗")
+        : null
+    );
+  }
+
   // ===== A1 additions: review queue, backup, routing, compact header =====
   var A1R = import_react31;
   function A1e(type, props) {

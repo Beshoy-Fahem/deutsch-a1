@@ -613,3 +613,71 @@ body {
   flex-direction: column;
   gap: 8px;
 }
+
+/* ===== Inline YouTube players on the videos tab ==========================
+   Same tokens as the rest of the theme: the card keeps its look, the player
+   opens inside the card it belongs to. */
+.a1-vrow {
+  display: block;
+}
+.a1-vhead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.a1-vplay {
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.28);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.a1-vplay.a1-vclose {
+  background: #fff;
+  color: #4b5563;
+  border-color: var(--g-border);
+  box-shadow: none;
+}
+.a1-vwrap {
+  position: relative;
+  margin-top: 10px;
+}
+.a1-vbox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b10;
+}
+.a1-vbox iframe,
+.a1-vbox .a1-vhost {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}
+.a1-vload {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+}
+.a1-vfail {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #6b7280;
+}
