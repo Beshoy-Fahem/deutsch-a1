@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Deutsch A1: Wörter, Grammatik, Hören, Lesen, Schreiben, Videos</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#6366f1">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deutsch A1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="theme-next.css">
+<script>
+window.instinctFile = {
+  initialRoute: '/',
+  route: function () {},
+  request: function (method, payload) {
+    try {
+      if (method === 'context') return Promise.resolve({ isOwnerUser: false });
+      if (method === 'local.read') { var v = localStorage.getItem('a1:' + payload.key); return Promise.resolve({ status: 'saved', value: v === null ? null : v }); }
+      if (method === 'local.write') { localStorage.setItem('a1:' + payload.key, payload.value); return Promise.resolve({ status: 'saved' }); }
+    } catch (e) {}
+    return Promise.resolve({ status: 'unavailable' });
+  }
+};
+</script>
+<script src="main-next.js" defer></script>
+<script>if (false) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</head>
+<body><div id="root"></div></body>
+</html>
