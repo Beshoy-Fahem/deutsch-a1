@@ -18724,7 +18724,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "%"
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-theme", "aria-label": "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", title: "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", onClick: () => a1ThemeToggle(), children: [(0, import_jsx_runtime27.jsx)("span", { className: "vk-theme-m", "aria-hidden": "true", children: "\u263E" }), (0, import_jsx_runtime27.jsx)("span", { className: "vk-theme-s", "aria-hidden": "true", children: "\u2600" })] })] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-theme", "aria-label": "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", title: "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", onClick: () => a1ThemeToggle(), children: [(0, import_jsx_runtime27.jsx)("span", { className: "vk-theme-m", "aria-hidden": "true", children: "\u263E" }), (0, import_jsx_runtime27.jsx)("span", { className: "vk-theme-s", "aria-hidden": "true", children: "\u2600\uFE0E" })] })] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-sections", role: "tablist", "aria-label": "Section", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", role: "tab", "aria-selected": inWords, className: inWords ? "is-on" : "", onClick: () => {
             if (!inWords) switchTab(lastWords);
