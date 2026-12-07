@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Deutsch A1: Wörter, Grammatik, Hören, Lesen, Schreiben, Videos</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,8 +13,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deutsch A1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+(function () {
+  try {
+    var t = null;
+    try { t = localStorage.getItem('a1:theme.v1'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#12121b' : '#6366f1');
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="main.css">
-<link rel="stylesheet" href="theme.css?v=d36a041">
+<link rel="stylesheet" href="theme.css?v=cc7ec43">
 <script>
 window.instinctFile = {
   initialRoute: '/',
@@ -29,7 +43,7 @@ window.instinctFile = {
   }
 };
 </script>
-<script src="main.js?v=d36a041" defer></script>
+<script src="main.js?v=cc7ec43" defer></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {

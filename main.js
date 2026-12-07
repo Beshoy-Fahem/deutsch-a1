@@ -1,4 +1,14 @@
 (() => {
+  function a1ThemeToggle() {
+    try {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("a1:theme.v1", next); } catch (e) {}
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", next === "dark" ? "#12121b" : "#6366f1");
+    } catch (e) {}
+  }
   var __create = Object.create;
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -18703,7 +18713,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const pst = planStats(d.done, gd2.set, ld2.set, pd2.set);
       return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "Deutsch A1: W\xF6rter, Grammatik, H\xF6ren, Lesen, Schreiben, Videos", fact: `${lessons.reduce((n, l2) => n + countOf(l2), 0)} words \xB7 ${lessons.length} Lektionen \xB7 ${ruleCount} Regeln \xB7 ${bookEx.length} H\xF6raufgaben (${bookQCount} Fragen) \xB7 ${readingBlocks} Lesetexte \xB7 ${writingCount} Schreibaufgaben`, intro: null }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-planbar" + (tab === "plan" ? " is-on" : ""), "aria-pressed": tab === "plan", onClick: () => switchTab("plan"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-toprow", children: [(0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-planbar" + (tab === "plan" ? " is-on" : ""), "aria-pressed": tab === "plan", onClick: () => switchTab("plan"), children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-planbar-t", children: [
             "\u062E\u0637\u0629 A1",
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "Fahrplan" })
@@ -18714,6 +18724,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "%"
           ] })
         ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-theme", "aria-label": "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", title: "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", onClick: () => a1ThemeToggle(), children: [(0, import_jsx_runtime27.jsx)("span", { className: "vk-theme-m", "aria-hidden": "true", children: "\u263E" }), (0, import_jsx_runtime27.jsx)("span", { className: "vk-theme-s", "aria-hidden": "true", children: "\u2600" })] })] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-sections", role: "tablist", "aria-label": "Section", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", role: "tab", "aria-selected": inWords, className: inWords ? "is-on" : "", onClick: () => {
             if (!inWords) switchTab(lastWords);
