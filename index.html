@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light">
 <title>Deutsch A1: Wörter, Grammatik, Hören, Lesen, Schreiben, Videos</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6366f1">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deutsch A1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="main.css">
-<link rel="stylesheet" href="theme.css?v=fe3eddf">
+<link rel="stylesheet" href="theme.css?v=a0794a9">
 <script>
 window.instinctFile = {
   initialRoute: '/',
@@ -23,6 +30,13 @@ window.instinctFile = {
 };
 </script>
 <script src="main.js" defer></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </head>
 <body><div id="root"></div></body>
 </html>

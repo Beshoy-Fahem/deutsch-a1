@@ -559,3 +559,57 @@ body {
 .vk-reslink {
   color: #4f46e5;
 }
+
+
+/* ===== A1 additions: review queue, backup, today, tabs ===========================
+   Same tokens and surfaces as the rest of the theme. Nothing here changes
+   existing markup; these only cover the new blocks. */
+@media (max-width: 520px) {
+  .vk-tabs button {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+}
+.vk-today {
+  margin-top: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  text-align: right;
+}
+.vk-today .vk-today-t {
+  font-weight: 700;
+}
+.vk-today small {
+  font-weight: 500;
+  opacity: 0.9;
+}
+.vk-today .vk-today-t,
+.vk-today small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.vk-bk {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+.vk-bk .vk-plan-sec {
+  margin: 0;
+}
+.vk-bk-import {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  cursor: pointer;
+  text-align: center;
+}
+.vk-bk-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

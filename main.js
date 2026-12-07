@@ -16609,20 +16609,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function useHard(daily) {
     const hs2 = useSyncedSet("hard", "hard-words.v1");
     const ks2 = useSyncedSet("known", "known-words.v1");
+    const rv = useReview();
     const toggle = (key) => {
       if (!hs2.ready) return;
-      hs2.toggleTo(key, !hs2.set.has(key));
+      const on2 = !hs2.set.has(key);
+      hs2.toggleTo(key, on2);
+      if (on2) rv.star(key);
     };
     const mark = (key, ok) => {
       if (!ks2.ready) return;
       daily.bump();
+      rv.note(key, ok);
       if (ks2.set.has(key) === ok) return;
       ks2.toggleTo(key, ok);
     };
     const resetKnown = () => {
       if (ks2.ready) ks2.clear();
     };
-    return { hard: hs2.set, toggle, ready: hs2.ready && ks2.ready, known: ks2.set, mark, resetKnown };
+    return { hard: hs2.set, toggle, ready: hs2.ready && ks2.ready, known: ks2.set, mark, resetKnown, rev: rv };
   }
   function useDone() {
     const ds2 = useSyncedSet("done", "lesson-done.v1");
@@ -17180,6 +17184,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }, l2.file);
         })
       ] }, t)),
+      A1e(BackupBox, null),
       knownAll > 0 && (confirmReset ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-seg", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-go vk-flex vk-no", onClick: () => {
           h2.resetKnown();
@@ -17465,7 +17470,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-top", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => {
           setChap(null);
-          if (typeof window !== "undefined") window.scrollTo(0, 0);
+          a1Top();
         }, children: "\u2190 \u0643\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062F" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-title", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "vk-badge", children: c.num }),
@@ -17688,7 +17693,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           const ok2 = list2.filter((e2) => ld2.set.has("b:" + e2.id)).length;
           return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-tile" + (ok2 === list2.length ? " is-done" : ""), onClick: () => {
             setKap(k3);
-            if (typeof window !== "undefined") window.scrollTo(0, 0);
+            a1Top();
           }, "aria-label": `Kapitel ${k3}, ${ok2} von ${list2.length}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-tile-n", children: k3 === 0 ? "E" : k3 === 13 ? "T" : k3 }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-tile-c", children: [
@@ -17709,7 +17714,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-top", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => {
           setKap(null);
-          if (typeof window !== "undefined") window.scrollTo(0, 0);
+          a1Top();
         }, children: "\u2190 \u0643\u0644 \u0627\u0644\u0643\u0627\u0628\u064A\u062A\u0644" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-title", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "vk-badge", children: kap }),
@@ -17782,7 +17787,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-top", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => {
           setUnit(null);
-          if (typeof window !== "undefined") window.scrollTo(0, 0);
+          a1Top();
         }, children: "\u2190 \u0643\u0644 \u0627\u0644\u062D\u0644\u0642\u0627\u062A" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-title", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "vk-badge", children: u.num }),
@@ -17899,7 +17904,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-top", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => {
           setTeil(null);
-          if (typeof window !== "undefined") window.scrollTo(0, 0);
+          a1Top();
         }, children: "\u2190 \u0643\u0644 \u0627\u0644\u0623\u062C\u0632\u0627\u0621" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-title", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { className: "vk-badge", children: [
@@ -18034,7 +18039,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           const ok2 = list2.filter((t) => wd2.set.has(taskKey(t.id))).length;
           return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-tile" + (ok2 === list2.length ? " is-done" : ""), onClick: () => {
             setKap(k3);
-            if (typeof window !== "undefined") window.scrollTo(0, 0);
+            a1Top();
           }, "aria-label": `Kapitel ${k3}, ${ok2} von ${list2.length}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-tile-n", children: k3 }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-tile-c", children: [
@@ -18055,7 +18060,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-top", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => {
           setKap(null);
-          if (typeof window !== "undefined") window.scrollTo(0, 0);
+          a1Top();
         }, children: "\u2190 \u0643\u0644 \u0627\u0644\u0643\u0627\u0628\u064A\u062A\u0644" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-title", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "vk-badge", children: kap }),
@@ -18128,6 +18133,265 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0627\u0644\u062D\u0644\u0642\u0627\u062A \u0645\u0646 \u0628\u0644\u0627\u064A \u0644\u064A\u0633\u062A \xABSpektrum A1\xBB \u0639\u0644\u0649 \u064A\u0648\u062A\u064A\u0648\u0628. \u0639\u0644\u0651\u0645 \u0639\u0644\u0649 \u0627\u0644\u062D\u0644\u0642\u0629 \u0628\u0639\u062F \u0645\u0627 \u062A\u062E\u0644\u0635\u0647\u0627\u060C \u0648\u0627\u0644\u062A\u0642\u062F\u0645 \u0628\u064A\u062A\u062D\u0641\u0638 \u0641\u064A \u062D\u0633\u0627\u0628\u0643." })
     ] });
   }
+  
+  // ===== A1 additions: review queue, backup, routing, compact header =====
+  var A1R = import_react31;
+  function A1e(type, props) {
+    var kids = Array.prototype.slice.call(arguments, 2);
+    var pp = {};
+    if (props) for (var kk in props) pp[kk] = props[kk];
+    if (kids.length === 1) pp.children = kids[0];
+    else if (kids.length > 1) pp.children = kids;
+    return A1R.createElement(type, pp);
+  }
+  var A1_REVIEW_KEY = "a1:review.v1";
+  var A1_INT = [1, 2, 4, 7, 14, 30];
+  var A1_SESSION_MAX = 40;
+  var A1_ROUTE_TABS = ["lessons", "hard", "flash", "quiz", "prog", "rev", "gram", "listen", "read", "write", "videos", "plan"];
+  function a1Day(off) {
+    var d = new Date(Date.now() + (off || 0) * 864e5);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function a1Top() {
+    try { var r = document.getElementById("root"); if (r) r.scrollTop = 0; } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function a1ReadReview() {
+    try {
+      var o = JSON.parse(localStorage.getItem(A1_REVIEW_KEY) || "{}");
+      return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+    } catch (e) { return {}; }
+  }
+  function a1DueKeys(map, today) {
+    var out = [];
+    for (var k in map) {
+      if (!entryByKey.has(k)) continue;
+      var v = map[k];
+      if (v && typeof v[1] === "string" && v[1] <= today) out.push([k, v[1], v[0] || 0]);
+    }
+    out.sort(function (a, b) { return a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : a[2] - b[2]; });
+    var keys = [];
+    for (var i = 0; i < out.length; i++) keys.push(out[i][0]);
+    return keys;
+  }
+  function useReview() {
+    var st = A1R.useState(a1ReadReview);
+    var map = st[0], setMap = st[1];
+    var write = function (m) {
+      setMap(m);
+      try { localStorage.setItem(A1_REVIEW_KEY, JSON.stringify(m)); } catch (e) {}
+    };
+    var note = function (key, ok) {
+      var cur = a1ReadReview();
+      var e = cur[key] || [0, a1Day(0), 0];
+      var lv = e[0] || 0, wr = e[2] || 0, due;
+      if (ok) { lv = Math.min(lv + 1, 6); due = a1Day(A1_INT[lv - 1]); }
+      else { lv = 0; wr = wr + 1; due = a1Day(0); }
+      cur[key] = [lv, due, wr];
+      write(cur);
+    };
+    var star = function (key) {
+      var cur = a1ReadReview();
+      if (!cur[key]) { cur[key] = [0, a1Day(0), 0]; write(cur); }
+    };
+    var drop = function (key) {
+      var cur = a1ReadReview();
+      if (cur[key]) { delete cur[key]; write(cur); }
+    };
+    var today = a1Day(0);
+    return { map: map, due: a1DueKeys(map, today), note: note, star: star, drop: drop, today: today };
+  }
+  function ReviewView({ h: h2, p }) {
+    var rv = h2.rev;
+    var stQ = A1R.useState(null), queue = stQ[0], setQueue = stQ[1];
+    var stT = A1R.useState(0), total = stT[0], setTotal = stT[1];
+    var stF = A1R.useState(false), flip = stF[0], setFlip = stF[1];
+    var stK = A1R.useState(0), knew = stK[0], setKnew = stK[1];
+    var stA = A1R.useState(0), again = stA[0], setAgain = stA[1];
+    var inQueue = Object.keys(rv.map).filter(function (k) { return entryByKey.has(k); }).length;
+    var start = function (ks) {
+      var ok = ks.filter(function (k) { return entryByKey.has(k); }).slice(0, A1_SESSION_MAX);
+      if (!ok.length) return;
+      setQueue(ok); setTotal(ok.length); setFlip(false); setKnew(0); setAgain(0); a1Top();
+    };
+    if (!queue) {
+      var due = rv.due;
+      var hardKeys = Array.from(h2.hard).filter(function (k) { return entryByKey.has(k); });
+      var nextDue = null;
+      for (var k in rv.map) {
+        var v = rv.map[k];
+        if (!v || typeof v[1] !== "string" || !entryByKey.has(k)) continue;
+        if (v[1] > rv.today && (!nextDue || v[1] < nextDue)) nextDue = v[1];
+      }
+      return A1e("div", { className: "vk-quiz" },
+        A1e("div", { className: "vk-score" }, A1e("b", null, String(due.length))),
+        A1e("p", { className: "vk-qhint", style: { textAlign: "center" } },
+          due.length ? (due.length > A1_SESSION_MAX ? "كلمة مستحقة · هتراجع " + A1_SESSION_MAX + " في الجلسة دي" : due.length === 1 ? "كلمة واحدة مستحقة النهارده" : "كلمة مستحقة النهارده") : "مفيش كلمات مستحقة النهارده"),
+        A1e("p", { className: "vk-qhint" },
+          "الكلمات بتدخل المراجعة لوحدها: أي كلمة تغلط فيها في الامتحان أو الكروت، وأي كلمة بتعلّم عليها ★. كل مرة تعرفها بترجع بعد مدة أطول، وكل مرة تغلط فيها بترجع تاني النهارده."),
+        due.length > 0 && A1e("button", { type: "button", className: "vk-go", onClick: function () { start(due); } }, "ابدأ المراجعة (" + Math.min(due.length, A1_SESSION_MAX) + ")"),
+        !due.length && hardKeys.length > 0 && A1e("button", { type: "button", className: "vk-back", onClick: function () { start(hardKeys); } }, "راجع الكلمات الصعبة (" + hardKeys.length + ")"),
+        A1e("p", { className: "vk-qhint", style: { textAlign: "center" } },
+          "في الطابور كله: " + inQueue + " كلمة" + (nextDue ? " · أقرب استحقاق: " + nextDue : ""))
+      );
+    }
+    if (queue.length === 0) {
+      return A1e("div", { className: "vk-quiz" },
+        A1e("div", { className: "vk-score" }, A1e("b", null, String(total)), A1e("span", null, " كارت خلصوا")),
+        A1e("p", { className: "vk-qhint", style: { textAlign: "center" } }, "عرفتها من أول مرة أو بعد إعادة: " + knew + " · اتعادت: " + again + " مرة"),
+        A1e("button", { type: "button", className: "vk-go", onClick: function () { setQueue(null); } }, "رجوع للمراجعة")
+      );
+    }
+    var k0 = queue[0];
+    var e2 = entryByKey.get(k0);
+    if (!e2) { setQueue(queue.slice(1)); return null; }
+    var m = ART_RE.exec(e2.item.de);
+    var answer = function (good) {
+      h2.mark(k0, good);
+      var rest = queue.slice(1);
+      if (good) { setKnew(knew + 1); setQueue(rest); }
+      else { setAgain(again + 1); rest.splice(Math.min(3, rest.length), 0, k0); setQueue(rest); }
+      setFlip(false);
+    };
+    var deNode = m
+      ? A1e("span", { className: "vk-fl-de" },
+          A1e("span", { key: "a", className: "vk-art-" + m[1].toLowerCase() + "t" }, m[1] + (m[2] ? "/" + m[2] : "") + " "),
+          m[3])
+      : A1e("span", { className: "vk-fl-de" }, e2.item.de);
+    return A1e("div", { className: "vk-quiz" },
+      A1e("div", { className: "vk-qmeta" }, "باقي " + queue.length + " من " + total + " · Lektion " + e2.lesson.num + " · Teil " + e2.lesson.teil),
+      A1e("div", {
+        className: "vk-flash", role: "button", tabIndex: 0, "aria-label": "Flip card",
+        onClick: function () { setFlip(!flip); },
+        onKeyDown: function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setFlip(!flip); } }
+      },
+        pics_default[k0] ? A1e("img", { className: "vk-fl-pic", src: pics_default[k0], alt: "" }) : e2.item.e ? A1e("span", { className: "vk-fl-emoji", "aria-hidden": "true" }, e2.item.e) : null,
+        deNode,
+        flip ? A1e("span", { className: "vk-fl-ar", dir: "rtl", lang: "ar" }, e2.item.ar) : A1e("small", null, "اضغط عشان تشوف المعنى")
+      ),
+      A1e("button", { type: "button", className: "vk-back vk-selfc", onClick: function () { p.play(e2.item.k, "r-" + k0); }, "aria-label": "Play" }, "▶ استمع"),
+      flip
+        ? A1e("div", { className: "vk-seg" },
+            A1e("button", { type: "button", className: "vk-go vk-flex vk-no", onClick: function () { answer(false); } }, "لسه"),
+            A1e("button", { type: "button", className: "vk-go vk-flex vk-yes", onClick: function () { answer(true); } }, "عرفتها"))
+        : A1e("button", { type: "button", className: "vk-go", onClick: function () { setFlip(true); } }, "اقلب الكارت"),
+      A1e("button", { type: "button", className: "vk-back vk-selfc", onClick: function () { setQueue(null); } }, "إنهاء")
+    );
+  }
+  function a1AllKeys() {
+    var out = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("a1:") === 0) out[k.slice(3)] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function a1Export() {
+    var data = { app: "deutsch-a1", v: 1, at: new Date().toISOString(), keys: a1AllKeys() };
+    var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "deutsch-a1-backup-" + a1Day(0) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    try { localStorage.setItem("a1:lastbackup.v1", new Date().toISOString()); } catch (e) {}
+  }
+  function BackupBox() {
+    var stM = A1R.useState(""), msg = stM[0], setMsg = stM[1];
+    var stP = A1R.useState(null), pending = stP[0], setPending = stP[1];
+    var stL = A1R.useState(""), last = stL[0], setLast = stL[1];
+    A1R.useEffect(function () {
+      try { setLast(localStorage.getItem("a1:lastbackup.v1") || ""); } catch (e) {}
+    }, []);
+    var onFile = function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var o = JSON.parse(String(rd.result));
+          if (!o || o.app !== "deutsch-a1" || !o.keys || typeof o.keys !== "object") { setMsg("الملف ده مش نسخة من الموقع."); setPending(null); return; }
+          setPending(o);
+          setMsg("");
+        } catch (e) { setMsg("الملف مش مقروء."); setPending(null); }
+      };
+      rd.readAsText(f);
+      ev.target.value = "";
+    };
+    var apply = function () {
+      if (!pending) return;
+      try {
+        Object.keys(pending.keys).forEach(function (k) { localStorage.setItem("a1:" + k, String(pending.keys[k])); });
+        location.reload();
+      } catch (e) { setMsg("مقدرتش أكتب في المتصفح."); }
+    };
+    var when = "";
+    if (last) {
+      try { when = new Date(last).toLocaleString("ar-EG", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { when = last.slice(0, 16); }
+    }
+    return A1e("div", { className: "vk-bk" },
+      A1e("h3", { className: "vk-plan-sec" }, "نسخة احتياطية"),
+      A1e("p", { className: "vk-qhint" }, "كل تقدمك (الكلمات المحفوظة، الصعبة، المراجعة، الخطة، اليومي) محفوظ في المتصفح على الجهاز ده بس. نزّل نسخة واحتفظ بها، ولو غيّرت الموبايل أو مسحت بيانات المتصفح استوردها هنا."),
+      A1e("div", { className: "vk-seg" },
+        A1e("button", { type: "button", className: "vk-go vk-flex", onClick: function () { a1Export(); setMsg("نزلت النسخة."); setLast(new Date().toISOString()); } }, "نزّل نسخة"),
+        A1e("label", { className: "vk-back vk-flex vk-bk-import" },
+          "استورد نسخة",
+          A1e("input", { type: "file", accept: ".json,application/json", onChange: onFile, style: { display: "none" } }))),
+      pending && A1e("div", { className: "vk-bk-confirm" },
+        A1e("p", { className: "vk-qhint" }, "هتستبدل التقدم اللي على الجهاز بتقدم النسخة (" + (pending.at ? String(pending.at).slice(0, 10) : "بدون تاريخ") + "). متأكد؟"),
+        A1e("div", { className: "vk-seg" },
+          A1e("button", { type: "button", className: "vk-go vk-flex vk-no", onClick: apply }, "أيوه استورد"),
+          A1e("button", { type: "button", className: "vk-back vk-flex", onClick: function () { setPending(null); } }, "إلغاء"))),
+      msg && A1e("p", { className: "vk-qhint", style: { textAlign: "center" } }, msg),
+      when && A1e("p", { className: "vk-qhint", style: { textAlign: "center" } }, "آخر نسخة نزلتها: " + when)
+    );
+  }
+  function TodayButton({ pd, open, go }) {
+    var day = null;
+    for (var i = 0; i < DAYS24.length; i++) { if (!pd.set.has(DAYS24[i].id)) { day = DAYS24[i]; break; } }
+    if (!day) return null;
+    var l = day.l1 || "";
+    var mn = /Lektion\s+(\d+)/.exec(l);
+    var mt = /Teil\s+(\d)/.exec(l);
+    var lesson = mn && mt ? lessons.find(function (x) { return x.teil === Number(mt[1]) && x.num === Number(mn[1]); }) : null;
+    var sub = lesson ? "Lektion " + lesson.num + " · Teil " + lesson.teil : "افتح الخطة";
+    return A1e("button", {
+      type: "button", className: "vk-go vk-today",
+      onClick: function () { if (lesson) open(lesson.file); else go("plan"); }
+    },
+      A1e("span", { className: "vk-today-t" }, "كمّل النهارده · " + day.title),
+      A1e("small", null, sub));
+  }
+  function a1RouteInit() {
+    try {
+      var h = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
+      var parts = h.split("/");
+      var t = parts[0];
+      var f = parts[1];
+      if (A1_ROUTE_TABS.indexOf(t) >= 0) {
+        var okFile = f && lessons.some(function (l) { return l.file === f; });
+        return { tab: t, sel: t === "lessons" && okFile ? f : null };
+      }
+    } catch (e) {}
+    try {
+      var j = JSON.parse(localStorage.getItem("a1:last.v1") || "null");
+      if (j && A1_ROUTE_TABS.indexOf(j.tab) >= 0) {
+        var ok2 = j.sel && lessons.some(function (l) { return l.file === j.sel; });
+        return { tab: j.tab, sel: j.tab === "lessons" && ok2 ? j.sel : null };
+      }
+    } catch (e) {}
+    return { tab: "lessons", sel: null };
+  }
+  function a1RouteWrite(tab, sel) {
+    var h = "#/" + tab + (tab === "lessons" && sel ? "/" + sel : "");
+    try { if (location.hash !== h) history.replaceState(null, "", h); } catch (e) {}
+    try { localStorage.setItem("a1:last.v1", JSON.stringify({ tab: tab, sel: tab === "lessons" ? sel : null, ts: Date.now() })); } catch (e) {}
+  }
   function App() {
     const p = usePlayer();
     const dg = useDaily();
@@ -18139,8 +18403,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const pd2 = useSyncedSet("plan", "plan-done.v1");
     const wd2 = useSyncedSet("writing", "writing-done.v1");
     const vd2 = useSyncedSet("videos", "videos-done.v1");
-    const [sel, setSel] = (0, import_react31.useState)(null);
-    const [tab, setTab] = (0, import_react31.useState)("lessons");
+    const [sel, setSel] = (0, import_react31.useState)(function () { return a1RouteInit().sel; });
+    const [tab, setTab] = (0, import_react31.useState)(function () { return a1RouteInit().tab; });
+    (0, import_react31.useEffect)(function () { a1RouteWrite(tab, sel); }, [tab, sel]);
     const [lastWords, setLastWords] = (0, import_react31.useState)("lessons");
     const [quizLesson, setQuizLesson] = (0, import_react31.useState)(null);
     const [quizNonce, setQuizNonce] = (0, import_react31.useState)(0);
@@ -18149,7 +18414,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const go2 = (f2) => {
       p.prepare(f2 ? lessons.find((l2) => l2.file === f2) || null : null);
       setSel(f2);
-      if (typeof window !== "undefined") window.scrollTo(0, 0);
+      a1Top();
     };
     const switchTab = (t) => {
       p.prepare(null);
@@ -18163,7 +18428,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setQuizLesson(f2);
       setQuizNonce(quizNonce + 1);
       setTab("quiz");
-      if (typeof window !== "undefined") window.scrollTo(0, 0);
+      a1Top();
     };
     const openLesson = (f2) => {
       setTab("lessons");
@@ -18171,14 +18436,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       go2(f2);
     };
     const nHard = Array.from(h2.hard).filter((k3) => entryByKey.has(k3)).length;
+    const nDue = h2.rev.due.length;
     const lessonKnown = (l2) => (lessonEntries.get(l2.file) || []).filter((e2) => h2.known.has(e2.key)).length;
     const searching = query.trim().length > 0;
     if (!lesson) {
-      const tabs = [["lessons", "\u0627\u0644\u062F\u0631\u0648\u0633"], ["hard", `\u2605 ${nHard}`], ["flash", "\u0643\u0631\u0648\u062A"], ["quiz", "\u0627\u0645\u062A\u062D\u0627\u0646"], ["prog", "\u062A\u0642\u062F\u0645"]];
+      const tabs = [["lessons", "\u0627\u0644\u062F\u0631\u0648\u0633"], ["rev", nDue > 0 ? "\u0645\u0631\u0627\u062C\u0639\u0629 " + nDue : "\u0645\u0631\u0627\u062C\u0639\u0629"], ["hard", `\u2605 ${nHard}`], ["flash", "\u0643\u0631\u0648\u062A"], ["quiz", "\u0627\u0645\u062A\u062D\u0627\u0646"], ["prog", "\u062A\u0642\u062F\u0645"]];
       const inWords = tab !== "gram" && tab !== "listen" && tab !== "read" && tab !== "write" && tab !== "videos" && tab !== "plan";
       const pst = planStats(d.done, gd2.set, ld2.set, pd2.set);
       return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "Deutsch A1: W\xF6rter, Grammatik, H\xF6ren, Lesen, Schreiben, Videos", fact: `${lessons.reduce((n, l2) => n + countOf(l2), 0)} words \xB7 ${lessons.length} Lektionen \xB7 ${ruleCount} Regeln \xB7 ${bookEx.length} H\xF6raufgaben (${bookQCount} Fragen) \xB7 ${readingBlocks} Lesetexte \xB7 ${writingCount} Schreibaufgaben`, intro: "Seven parts: W\xF6rter (Netzwerk A1 vocabulary, tap any word to hear it, save hard ones with \u2606, flashcards and quizzes), Grammatik, H\xF6ren, Lesen and Schreiben from Spektrum Deutsch A1+ (his own copy: the original CD recordings, the book's reading texts and writing tasks, with Arabic explanations and questions), plus a roadmap for finishing A1 by the CEFR / Goethe standard." }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "Deutsch A1: W\xF6rter, Grammatik, H\xF6ren, Lesen, Schreiben, Videos", fact: `${lessons.reduce((n, l2) => n + countOf(l2), 0)} words \xB7 ${lessons.length} Lektionen \xB7 ${ruleCount} Regeln \xB7 ${bookEx.length} H\xF6raufgaben (${bookQCount} Fragen) \xB7 ${readingBlocks} Lesetexte \xB7 ${writingCount} Schreibaufgaben`, intro: null }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-planbar" + (tab === "plan" ? " is-on" : ""), "aria-pressed": tab === "plan", onClick: () => switchTab("plan"), children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-planbar-t", children: [
             "\u062E\u0637\u0629 A1",
@@ -18231,6 +18497,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         tab !== "videos" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SpeedBar, {}),
         inWords && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-tabs", role: "tablist", children: tabs.map(([t, label]) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", role: "tab", "aria-selected": tab === t, className: tab === t ? "is-on" : "", onClick: () => switchTab(t), children: label }, t)) }),
         tab !== "prog" && tab !== "gram" && tab !== "listen" && tab !== "read" && tab !== "write" && tab !== "videos" && tab !== "plan" && dg.ready && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(DailyBar, { dg }),
+        tab === "lessons" && !searching && A1e(TodayButton, { pd: pd2, open: openLesson, go: switchTab }),
         p.error && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-err", role: "alert", children: p.error }),
         tab !== "lessons" && (tab === "gram" ? !gd2.ready : tab === "listen" ? !ld2.ready : tab === "read" ? !rd2.ready : tab === "write" ? !wd2.ready : tab === "videos" ? !vd2.ready : tab === "plan" ? !pd2.ready : !h2.ready) && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-empty", children: "\u0628\u064A\u062D\u0645\u0651\u0644..." }),
         tab === "hard" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(HardView, { p, h: h2 }),
@@ -18242,6 +18509,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         tab === "write" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WritingView, { wd: wd2 }),
         tab === "videos" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(VideosView, { vd: vd2 }),
         tab === "prog" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProgressView, { h: h2, d, open: openLesson, dg, gd: gd2, ld: ld2, rd: rd2 }),
+        tab === "rev" && A1e(ReviewView, { h: h2, p }),
         tab === "plan" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PlanView, { d, gd: gd2, ld: ld2, pd: pd2, known: h2.known.size, open: openLesson }),
         tab === "lessons" && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-searchbar", children: [
@@ -18264,7 +18532,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ] }, l2.file)) })
           ] }, t))
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "Words and meanings are from your vocab PDF (Netzwerk A1 list). Grammar, listening, reading and writing are from your own copy of Spektrum Deutsch A1+ (Schubert Verlag): the audio is the book's original CD material, the reading texts and writing tasks are the book's (page numbers shown), and the Arabic explanations, questions, model answers and translations are ours. DW Nicos Weg A1 episodes are linked from DW's YouTube channel. Hard words, progress, lesson ticks, grammar passes, listening passes, reading passes, writing ticks, roadmap ticks, the audio speed and your daily streak are saved in this browser on this device." })
+        /* @__PURE__ */ null
       ] });
     }
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { children: [
