@@ -1,7 +1,7 @@
 /* Deutsch A1 service worker: offline shell + cached audio.
    Code and HTML are network-first so a new deploy shows up on the next visit;
    audio and fonts are cache-first so replays and offline study are instant. */
-var V = 'a1-shell-bec7047';
+var V = 'a1-shell-d6b7e79';
 var MEDIA = 'a1-media';
 var SHELL = ['./', './index.html', './main.css', './theme.css', './main.js', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 var MEDIA_MAX = 400;
