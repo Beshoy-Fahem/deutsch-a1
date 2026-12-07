@@ -17503,12 +17503,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         passed && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-grule-ok", "aria-label": "\u062E\u0644\u0635\u062A", children: "\u2713" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "vk-gvid", href: `https://www.youtube.com/watch?v=${ep2.yt}`, target: "_blank", rel: "noopener noreferrer", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(A1EpiVideo, { yt: ep2.yt, n: ep2.n, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", children: "\u25B6" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-gvid-l", children: [
           "\u0627\u062A\u0641\u0631\u062C \u0639\u0644\u0649 \u0627\u0644\u062D\u0644\u0642\u0629 ",
           ep2.n,
-          " (\u064A\u0648\u062A\u064A\u0648\u0628\u060C \u062F\u0642\u064A\u0642\u0629 \u0623\u0648 \u0627\u062A\u0646\u064A\u0646)"
+          " (\u062F\u0642\u064A\u0642\u0629 \u0623\u0648 \u0627\u062A\u0646\u064A\u0646)"
         ] })
       ] }),
       quiz ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RuleQuiz, { rule: ep2, passed, onPass, mode: "ep" }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-go vk-gquizbtn", onClick: () => setQuiz(true), children: passed ? "\u0627\u0645\u062A\u062D\u0646 \u0641\u0647\u0645\u0643 \u062A\u0627\u0646\u064A" : `\u0627\u0645\u062A\u062D\u0646 \u0641\u0647\u0645\u0643 (${ep2.quiz.length} \u0623\u0633\u0626\u0644\u0629)` })
@@ -17753,7 +17753,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "vk-qhint", children: [
           "\u062D\u0644\u0642\u0627\u062A Nicos Weg A1 \u0645\u0646 DW: ",
           listeningEpisodes,
-          " \u062D\u0644\u0642\u0629 \u0642\u0635\u064A\u0631\u0629 (\u062F\u0642\u064A\u0642\u0629 \u0623\u0648 \u0627\u062A\u0646\u064A\u0646) \u0628\u0642\u0635\u0629 \u0646\u064A\u0643\u0648 \u0627\u0644\u0644\u064A \u062C\u0627\u064A \u0623\u0644\u0645\u0627\u0646\u064A\u0627\u060C \u0645\u062A\u0631\u062A\u0628\u0629 \u0645\u0646 \u0627\u0644\u0623\u0633\u0647\u0644 \u0644\u0644\u0623\u0635\u0639\u0628. \u0627\u062A\u0641\u0631\u062C \u0639\u0644\u0649 \u0627\u0644\u062D\u0644\u0642\u0629 \u0639\u0644\u0649 \u064A\u0648\u062A\u064A\u0648\u0628\u060C \u0648\u0627\u0631\u062C\u0639 \u0647\u0646\u0627 \u062C\u0627\u0648\u0628 \u0639\u0644\u0649 3 \u0623\u0633\u0626\u0644\u0629 \u062A\u062B\u0628\u062A \u0625\u0646\u0643 \u0641\u0627\u0647\u0645\u0647\u0627."
+          " \u062D\u0644\u0642\u0629 \u0642\u0635\u064A\u0631\u0629 (\u062F\u0642\u064A\u0642\u0629 \u0623\u0648 \u0627\u062A\u0646\u064A\u0646) \u0628\u0642\u0635\u0629 \u0646\u064A\u0643\u0648 \u0627\u0644\u0644\u064A \u062C\u0627\u064A \u0623\u0644\u0645\u0627\u0646\u064A\u0627\u060C \u0645\u062A\u0631\u062A\u0628\u0629 \u0645\u0646 \u0627\u0644\u0623\u0633\u0647\u0644 \u0644\u0644\u0623\u0635\u0639\u0628. \u0627\u062A\u0641\u0631\u062C \u0639\u0644\u0649 \u0627\u0644\u062D\u0644\u0642\u0629 \u0647\u0646\u0627\u060C \u0648\u0627\u0631\u062C\u0639 \u0647\u0646\u0627 \u062C\u0627\u0648\u0628 \u0639\u0644\u0649 3 \u0623\u0633\u0626\u0644\u0629 \u062A\u062B\u0628\u062A \u0625\u0646\u0643 \u0641\u0627\u0647\u0645\u0647\u0627."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "vk-qhint", style: { textAlign: "center" }, children: [
           "\u062E\u0644\u0635\u062A ",
@@ -18154,8 +18154,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function A1Player(props) {
     var st = A1R.useState(1);
     var mode = st[0], setMode = st[1];
+    var ex = A1R.useState(false);
+    var expanded = ex[0], setExpanded = ex[1];
     var boxRef = A1R.useRef(null);
     var plRef = A1R.useRef(null);
+    var wrapRef = A1R.useRef(null);
     var kill = function () {
       var p = plRef.current;
       plRef.current = null;
@@ -18179,6 +18182,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 try {
                   var fr = e.target.getIframe();
                   fr.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%;border:0";
+                  fr.setAttribute("allowfullscreen", "");
+                  fr.setAttribute("webkitallowfullscreen", "");
+                  fr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share");
                 } catch (e2) {}
                 try { e.target.playVideo(); } catch (e3) {}
                 if (alive) setMode(2);
@@ -18191,6 +18197,47 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return function () { alive = false; kill(); };
     }, []);
 
+    // Big view: the player takes the whole screen and the phone may turn.
+    A1R.useEffect(function () {
+      var p = plRef.current;
+      var root = document.documentElement;
+      var body = document.body;
+      if (expanded) {
+        try { root.style.overflow = "hidden"; body.style.overflow = "hidden"; } catch (e0) {}
+        try { if (p && p.setSize) p.setSize(window.innerWidth, window.innerHeight); } catch (e1) {}
+        try {
+          if (wrapRef.current && wrapRef.current.requestFullscreen) {
+            var pr = wrapRef.current.requestFullscreen();
+            if (pr && pr.catch) pr.catch(function () {});
+          }
+        } catch (e2) {}
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            var lk = screen.orientation.lock("landscape");
+            if (lk && lk.catch) lk.catch(function () {});
+          }
+        } catch (e3) {}
+      } else {
+        try { root.style.overflow = ""; body.style.overflow = ""; } catch (e4) {}
+        try {
+          if (p && p.setSize && wrapRef.current) {
+            var wd = wrapRef.current.clientWidth || window.innerWidth;
+            p.setSize(wd, Math.round(wd * 0.5625));
+          }
+        } catch (e5) {}
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var ex2 = document.exitFullscreen();
+            if (ex2 && ex2.catch) ex2.catch(function () {});
+          }
+        } catch (e6) {}
+        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e7) {}
+      }
+      return function () {
+        try { root.style.overflow = ""; body.style.overflow = ""; } catch (e8) {}
+      };
+    }, [expanded]);
+
     if (mode === 3) {
       return A1e("p", { style: { margin: "8px 0 0", fontSize: 13, lineHeight: 1.55, color: "#5a5a74", direction: "rtl" } },
         "الفيديو ده مش بيشتغل جوه الموقع. ",
@@ -18201,19 +18248,62 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }, "افتحه على يوتيوب ↗")
       );
     }
-    return A1e("div", {
-      style: {
-        position: "relative", marginTop: 10, width: "100%", height: 0,
-        paddingBottom: "56.25%", borderRadius: 14, overflow: "hidden", background: "#0b0b10"
-      }
-    },
+
+    var wrap = expanded
+      ? {
+          position: "fixed", top: 0, left: 0, right: 0, bottom: 0, width: "100%", height: "100%",
+          zIndex: 2147483000, background: "#000", marginTop: 0, borderRadius: 0, overflow: "hidden"
+        }
+      : {
+          position: "relative", marginTop: 10, width: "100%", height: 0, paddingBottom: "56.25%",
+          borderRadius: 14, overflow: "hidden", background: "#0b0b10"
+        };
+
+    return A1e("div", { ref: wrapRef, style: wrap },
       A1e("div", { ref: boxRef, style: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 } }),
       mode === 1 ? A1e("span", {
         style: {
           position: "absolute", top: 0, left: 0, right: 0, bottom: 0, display: "flex",
           alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14
         }
-      }, "بيحمّل الفيديو…") : null
+      }, "بيحمّل الفيديو…") : null,
+      A1e("button", {
+        type: "button",
+        onClick: function () { setExpanded(!expanded); },
+        "aria-label": expanded ? "اقفل العرض الكبير" : "اعرض الفيديو كبير",
+        style: {
+          position: "absolute", top: 8, left: 8, zIndex: 5, width: 40, height: 40, padding: 0,
+          borderRadius: 10, border: "0", background: "rgba(0,0,0,0.55)", color: "#fff",
+          fontSize: 18, lineHeight: "40px", textAlign: "center", cursor: "pointer"
+        }
+      }, expanded ? "✕" : "⛶")
+    );
+  }
+
+  // One listening episode (Nicos Weg): same player, same rules.
+  function A1EpiVideo(props) {
+    var tag = "e:" + props.yt;
+    var st = A1R.useState(false);
+    var open = st[0], setOpen = st[1];
+    A1R.useEffect(function () {
+      var f = function (n) { if (n !== tag) setOpen(false); };
+      A1_YT.subs.push(f);
+      return function () {
+        var idx = A1_YT.subs.indexOf(f);
+        if (idx >= 0) A1_YT.subs.splice(idx, 1);
+      };
+    }, []);
+    return A1e("div", null,
+      A1e("button", {
+        type: "button", className: "vk-gvid",
+        style: { width: "100%", font: "inherit", fontSize: 14, cursor: "pointer", textAlign: "right" },
+        "aria-expanded": open,
+        onClick: function () {
+          if (open) { a1YtOpen(null); setOpen(false); }
+          else { a1YtOpen(tag); setOpen(true); }
+        }
+      }, open ? "✕ اقفل الحلقة" : props.children),
+      open ? A1e(A1Player, { yt: props.yt, key: props.yt }) : null
     );
   }
 
@@ -18249,13 +18339,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           type: "button", className: "vk-vcheck", role: "checkbox", "aria-checked": on,
           "aria-label": "حلقة " + v.n, disabled: !props.ready, onClick: toggle
         }, on ? "✓" : ""),
-        A1e("a", {
-          className: "vk-vlink",
-          href: "https://www.youtube.com/watch?v=" + v.yt + "&list=PLWOHQCWvXDe0&index=" + v.n,
-          target: "_blank", rel: "noopener noreferrer"
+        A1e("div", {
+          className: "vk-vlink"
         },
           A1e("b", { dir: "ltr", style: { textAlign: "right" } }, "#" + v.n + " · Kapitel " + k + " · Teil " + v.teil),
-          A1e("small", null, fmtDur(v.sec) + " · افتح الحلقة على يوتيوب ↗")
+          A1e("small", null, fmtDur(v.sec))
         ),
         A1e("button", {
           type: "button", style: open ? A1_PILL_OFF : A1_PILL_ON,
