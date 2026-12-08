@@ -453,11 +453,16 @@ body {
   color: #fff;
 }
 
-.vk-input {
+.vk-input,
+.vk-pagesel {
   background: var(--g-bg-strong);
   border-color: var(--g-border);
   color: var(--g-ink);
   border-radius: 14px;
+}
+
+.vk-pagerow span {
+  color: var(--g-ink-2);
 }
 
 .vk-flash {
@@ -756,6 +761,7 @@ html[data-theme="dark"] .vk-planbar > b {
 
 html[data-theme="dark"] .vk-sections button,
 html[data-theme="dark"] .vk-tabs button,
+html[data-theme="dark"] .vk-pagesel,
 html[data-theme="dark"] .vk-seg button,
 html[data-theme="dark"] .vk-tile,
 html[data-theme="dark"] .vk-play,

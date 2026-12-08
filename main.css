@@ -6513,3 +6513,29 @@ button.file-compare-head {
   color: #fff;
   font-weight: 600;
 }
+
+/* page-range quiz picker (A1 booklet pages) */
+.vk-pagerow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 2px;
+}
+.vk-pagerow span {
+  font-size: 13px;
+  color: #6b7280;
+}
+.vk-pagesel {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 84px;
+  padding: 6px 12px;
+  border: 1px solid #eae9ea;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2430;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
