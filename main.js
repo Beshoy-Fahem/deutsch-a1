@@ -18603,6 +18603,60 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     try { if (location.hash !== h) history.replaceState(null, "", h); } catch (e) {}
     try { localStorage.setItem("a1:last.v1", JSON.stringify({ tab: tab, sel: tab === "lessons" ? sel : null, ts: Date.now() })); } catch (e) {}
   }
+  function PageWords({ p, h: h2, pageSel, setPageSel }) {
+    const byPage = (0, import_react31.useMemo)(() => {
+      const m = /* @__PURE__ */ new Map();
+      for (const e2 of allEntries) {
+        if (!e2.page) continue;
+        const a = m.get(e2.page) || [];
+        a.push(e2);
+        m.set(e2.page, a);
+      }
+      return m;
+    }, []);
+    const idx2 = pageSel == null ? -1 : PAGE_NUMS.indexOf(pageSel);
+    const nav2 = (d2) => {
+      const nx = PAGE_NUMS[idx2 + d2];
+      if (nx) setPageSel(nx);
+    };
+    if (pageSel == null) {
+      return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-teil vk-pages", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-teil-h", children: "\u0635\u0641\u062d\u0627\u062a \u0645\u0644\u0632\u0645\u0629 A1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0646\u0641\u0633 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0645\u0644\u0632\u0645\u0629 \u0627\u0644\u0645\u0637\u0628\u0648\u0639\u0629\u060c \u0628\u0623\u0631\u0642\u0627\u0645 \u0635\u0641\u062d\u0627\u062a\u0647\u0627. \u062f\u0648\u0633 \u0639\u0644\u0649 \u0635\u0641\u062d\u0629 \u062a\u0634\u0648\u0641 \u0643\u0644\u0645\u0627\u062a\u0647\u0627 \u0628\u0646\u0641\u0633 \u0627\u0644\u0646\u0637\u0642 \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646." }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-tiles", children: PAGE_NUMS.map((p2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-tile", onClick: () => setPageSel(p2), "aria-label": `\u0635\u0641\u062d\u0629 ${p2}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-tile-n", children: p2 }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-tile-c", children: [
+            (byPage.get(p2) || []).length,
+            " W."
+          ] })
+        ] }, p2)) })
+      ] });
+    }
+    const list = byPage.get(pageSel) || [];
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-lesson vk-pages", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-top", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => setPageSel(null), children: "\u2190 \u0643\u0644 \u0627\u0644\u0635\u0641\u062d\u0627\u062a" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-title", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "vk-badge", children: pageSel }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("h2", { children: [
+              "\u0635\u0641\u062d\u0629 ",
+              pageSel
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("small", { children: [
+              list.length,
+              " \u0643\u0644\u0645\u0629 \xB7 \u0645\u0644\u0632\u0645\u0629 A1"
+            ] })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "vk-card vk-other", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-grid", children: list.map((e2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Word, { item: e2.item, id: `pg-${e2.key}`, kind: e2.noun ? "noun" : "plain", p, hk: e2.key, h: h2 }, e2.key)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-pager", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", disabled: idx2 <= 0, onClick: () => nav2(-1), children: "\u2190 \u0635\u0641\u062d\u0629 \u0633\u0627\u0628\u0642\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", disabled: idx2 < 0 || idx2 >= PAGE_NUMS.length - 1, onClick: () => nav2(1), children: "\u0635\u0641\u062d\u0629 \u062a\u0627\u0646\u064a\u0629 \u2192" })
+      ] })
+    ] });
+  }
   function App() {
     const p = usePlayer();
     const dg = useDaily();
@@ -18621,6 +18675,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [quizLesson, setQuizLesson] = (0, import_react31.useState)(null);
     const [quizNonce, setQuizNonce] = (0, import_react31.useState)(0);
     const [query, setQuery] = (0, import_react31.useState)("");
+    const [wordsView, setWordsView] = (0, import_react31.useState)("lessons");
+    const [pageSel, setPageSel] = (0, import_react31.useState)(null);
     const lesson = (0, import_react31.useMemo)(() => lessons.find((l2) => l2.file === sel) || null, [sel]);
     const go2 = (f2) => {
       p.prepare(f2 ? lessons.find((l2) => l2.file === f2) || null : null);
@@ -18722,11 +18778,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         tab === "prog" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProgressView, { h: h2, d, open: openLesson, dg, gd: gd2, ld: ld2, rd: rd2 }),
         tab === "plan" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PlanView, { d, gd: gd2, ld: ld2, pd: pd2, known: h2.known.size, open: openLesson }),
         tab === "lessons" && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+          !searching && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-seg vk-wview", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: wordsView === "lessons" ? "is-on" : "", "aria-pressed": wordsView === "lessons", onClick: () => setWordsView("lessons"), children: "\u0628\u0627\u0644\u062f\u0631\u0648\u0633" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: wordsView === "pages" ? "is-on" : "", "aria-pressed": wordsView === "pages", onClick: () => setWordsView("pages"), children: "\u0635\u0641\u062d\u0627\u062a \u0627\u0644\u0645\u0644\u0632\u0645\u0629" })
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-searchbar", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { className: "vk-search", type: "search", value: query, onChange: (e2) => setQuery(e2.target.value), placeholder: "\u0627\u0628\u062D\u062B \u0639\u0646 \u0643\u0644\u0645\u0629 (\u0623\u0644\u0645\u0627\u0646\u064A \u0623\u0648 \u0639\u0631\u0628\u064A)", "aria-label": "Search words", autoCapitalize: "none", autoCorrect: "off", spellCheck: false }),
             searching && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => setQuery(""), "aria-label": "Clear search", children: "\u2715" })
           ] }),
-          searching ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SearchResults, { q: query, p, h: h2, open: openLesson }) : [1, 2].map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-teil", children: [
+          searching ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SearchResults, { q: query, p, h: h2, open: openLesson }) : wordsView === "pages" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PageWords, { p, h: h2, pageSel, setPageSel }) : [1, 2].map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-teil", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-teil-h", children: [
               "Teil ",
               t
