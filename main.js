@@ -16836,7 +16836,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function scopeLabel(scope, lessonFile, pageFrom, pageTo) {
     const lesson = lessonFile ? lessons.find((l2) => l2.file === lessonFile) : null;
-    if (scope === "pages") return ` \xB7 \u0635\u0641\u062d\u0629 ${pageFrom}\u2013${pageTo}`;
+    if (scope === "pages") return pageFrom === pageTo ? ` \xB7 \u0635\u0641\u062d\u0629 ${pageFrom}` : ` \xB7 \u0635\u0641\u062d\u0629 ${pageFrom}\u2013${pageTo}`;
     return scope === "lesson" && lesson ? ` \xB7 Lektion ${lesson.num} (Teil ${lesson.teil})` : scope === "hard" ? " \u0645\u0646 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0635\u0639\u0628\u0629" : "";
   }
   function QuizView({ p, h: h2, d, lessonFile, setLessonFile }) {
@@ -16855,6 +16855,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [wrongKeys, setWrongKeys] = (0, import_react31.useState)([]);
     const [score, setScore] = (0, import_react31.useState)(0);
     const keys = filterKeys(scopeKeys(h2, scope, lessonFile, pageFrom, pageTo), kind);
+    const effMode = scope === "pages" ? "random" : mode;
     const reset = () => {
       setI(0);
       setPA(null);
@@ -16866,7 +16867,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setScore(0);
     };
     const start = (ks2) => {
-      setQs(buildQuiz(ks2, mode, kind));
+      setQs(buildQuiz(ks2, effMode, kind));
       reset();
     };
     if (!qs2) {
@@ -16882,11 +16883,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: kind === "both" ? "is-on" : "", "aria-pressed": kind === "both", onClick: () => setKind("both"), children: "\u0627\u0644\u0645\u0639\u0646\u0649 + \u0627\u0644\u0623\u062F\u0627\u0629" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ScopePicker, { h: h2, scope, setScope, lessonFile, setLessonFile, pageFrom, pageTo, setPageFrom, setPageTo }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628:" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-seg", children: [
+        scope !== "pages" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628:" }),
+        scope !== "pages" && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-seg", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: mode === "lesson" ? "is-on" : "", "aria-pressed": mode === "lesson", onClick: () => setMode("lesson"), children: "\u0645\u0631\u062A\u0628 \u0628\u0627\u0644\u062F\u0631\u0648\u0633" }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: mode === "random" ? "is-on" : "", "aria-pressed": mode === "random", onClick: () => setMode("random"), children: "\u0639\u0634\u0648\u0627\u0626\u064A" })
         ] }),
+        scope === "pages" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0639\u0634\u0648\u0627\u0626\u064A\u0629 \u0645\u0646 \u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0635\u0641\u062D\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: hint }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-go", disabled: keys.length === 0, onClick: () => start(keys), children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" })
       ] });
