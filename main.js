@@ -18841,11 +18841,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-go vk-quizbtn", onClick: () => startLessonQuiz(lesson.file), children: "\u0627\u0645\u062A\u062D\u0646 \u0646\u0641\u0633\u0643 \u0641\u064A \u0627\u0644\u062F\u0631\u0633 \u062F\u0647" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SpeedBar, {}),
       p.error && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-err", role: "alert", children: p.error }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-searchbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { className: "vk-search", type: "search", value: query, onChange: (e2) => setQuery(e2.target.value), placeholder: "\u0627\u0628\u062D\u062B \u0639\u0646 \u0643\u0644\u0645\u0629 (\u0623\u0644\u0645\u0627\u0646\u064A \u0623\u0648 \u0639\u0631\u0628\u064A)", "aria-label": "Search words", autoCapitalize: "none", autoCorrect: "off", spellCheck: false }),
+        searching && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", onClick: () => setQuery(""), "aria-label": "Clear search", children: "\u2715" })
+      ] }),
+      searching ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SearchResults, { q: query, p, h: h2, open: openLesson }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LessonView, { l: lesson, p, h: h2 }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LessonDone, { d, file: lesson.file }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-pager", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", disabled: !lesson || lessons.indexOf(lesson) <= 0, onClick: () => go2(lessons[lessons.indexOf(lesson) - 1].file), children: "\u2190 Previous" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "vk-back", disabled: !lesson || lessons.indexOf(lesson) >= lessons.length - 1, onClick: () => go2(lessons[lessons.indexOf(lesson) + 1].file), children: "Next \u2192" })
+      ] })
       ] })
     ] });
   }
