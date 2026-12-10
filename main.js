@@ -17965,7 +17965,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function simp(s) {
-    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, "").replace(/ß/g, "ss").replace(/[أإآ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647").replace(/\s+/g, " ").trim();
+    return s.toLowerCase().normalize("NFD").replace(/[\u00AD\u061C\u0640\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g, "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\u00A0/g, " ").replace(/[\u0660-\u0669]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 1632 + 48)).replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, "").replace(/ß/g, "ss").replace(/[أإآ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647").replace(/\s+/g, " ").trim();
   }
   var searchIndex = allEntries.map((e2) => ({ e: e2, t: simp(e2.item.de) + " | " + simp(e2.item.ar) }));
   var seenSearch = /* @__PURE__ */ new Set();
@@ -18788,7 +18788,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         tab === "prog" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProgressView, { h: h2, d, open: openLesson, dg, gd: gd2, ld: ld2, rd: rd2 }),
         tab === "plan" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PlanView, { d, gd: gd2, ld: ld2, pd: pd2, known: h2.known.size, open: openLesson }),
         tab === "lessons" && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-          !searching && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-seg vk-wview", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-seg vk-wview", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: wordsView === "lessons" ? "is-on" : "", "aria-pressed": wordsView === "lessons", onClick: () => setWordsView("lessons"), children: "\u0628\u0627\u0644\u062f\u0631\u0648\u0633" }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: wordsView === "pages" ? "is-on" : "", "aria-pressed": wordsView === "pages", onClick: () => setWordsView("pages"), children: "\u0635\u0641\u062d\u0627\u062a \u0627\u0644\u0645\u0644\u0632\u0645\u0629" })
           ] }),

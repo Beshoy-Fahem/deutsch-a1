@@ -6547,3 +6547,10 @@ button.file-compare-head {
 .vk-pages .vk-teil-h {
   margin-bottom: 6px;
 }
+
+/* one clear button: the site draws its own */
+input.vk-search::-webkit-search-cancel-button,
+input.vk-search::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
