@@ -6554,3 +6554,7 @@ input.vk-search::-webkit-search-decoration {
   -webkit-appearance: none;
   display: none;
 }
+
+.vk-pages-prog {
+  margin: -4px 0 10px;
+}
