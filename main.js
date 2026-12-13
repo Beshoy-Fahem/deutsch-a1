@@ -16596,6 +16596,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   });
   var PAGE_NUMS = [];
   for (let p2 = 2; p2 <= 62; p2++) PAGE_NUMS.push(p2);
+  var TEIL_LEVEL = { 1: "A1", 2: "A2" };
+  var PAGE_TEIL = (p2) => p2 >= 35 ? 2 : 1;
   var GRP_ORDER = ["der", "das", "die", "Adjektive", "Verben", "Sonstiges", "ohne Artikel"];
   var GRP_RANK = {};
   GRP_ORDER.forEach((g2, i) => { GRP_RANK[g2] = i; });
@@ -16695,7 +16697,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             l2.num
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
-            "Teil ",
+            TEIL_LEVEL[l2.teil],
+            " \xB7 Teil ",
             l2.teil
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: entries.filter((e2) => e2.lesson === l2).length })
@@ -16805,7 +16808,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u062F\u0631\u0633:" }),
         [1, 2].map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "vk-qhint vk-ltiles-h", children: [
-            "Teil ",
+            TEIL_LEVEL[t],
+            " \xB7 Teil ",
             t
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-tiles vk-ltiles", children: lessons.filter((l2) => l2.teil === t).map((l2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-tile" + (l2.file === lessonFile ? " is-on" : ""), "aria-pressed": l2.file === lessonFile, onClick: () => setLessonFile(l2.file), children: [
@@ -16818,7 +16822,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }, t))
       ] }),
       scope === "pages" && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0635\u0641\u062d\u0627\u062a \u0645\u0644\u0632\u0645\u0629 A1:" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0635\u0641\u062d\u0627\u062a \u0627\u0644\u0645\u0644\u0632\u0645\u0629 \u2014 \u2066A1: 2\u201334 \xB7 A2: 35\u201362\u2069" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-pagerow", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0645\u0646 \u0635\u0641\u062d\u0629" }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { className: "vk-pagesel", "aria-label": "\u0645\u0646 \u0635\u0641\u062d\u0629", value: pageFrom, onChange: (ev) => { const v2 = Number(ev.target.value); setPageFrom(v2); if (v2 > pageTo) setPageTo(v2); }, children: PAGE_NUMS.map((p2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { value: p2, children: p2 }, p2)) }),
@@ -17205,7 +17209,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0627\u0644\u0643\u0644\u0645\u0629 \u0628\u062A\u062A\u062D\u0633\u0628 \u0645\u062D\u0641\u0648\u0638\u0629 \u0644\u0645\u0627 \u062A\u062C\u0627\u0648\u0628 \u0639\u0644\u064A\u0647\u0627 \u0635\u062D \u0641\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0623\u0648 \u062A\u0636\u063A\u0637 \xAB\u0639\u0631\u0641\u062A\u0647\u0627\xBB \u0641\u064A \u0627\u0644\u0643\u0631\u0648\u062A. \u0644\u0648 \u063A\u0644\u0637\u062A \u0641\u064A\u0647\u0627 \u0628\u062A\u0631\u062C\u0639 \u063A\u064A\u0631 \u0645\u062D\u0641\u0648\u0638\u0629. \u0639\u0644\u0627\u0645\u0629 \u2713 \u062C\u0646\u0628 \u0627\u0644\u062F\u0631\u0633 \u064A\u0639\u0646\u064A \u0625\u0646\u0643 \u0639\u0644\u0651\u0645\u062A \u0639\u0644\u064A\u0647 \u0625\u0646\u0647 \u062E\u0644\u0635." }),
       [1, 2].map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "vk-qhint vk-ltiles-h", children: [
-          "Teil ",
+          TEIL_LEVEL[t],
+          " \xB7 Teil ",
           t
         ] }),
         lessons.filter((l2) => l2.teil === t).map((l2) => {
@@ -18645,7 +18650,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     };
     if (pageSel == null) {
       return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-teil vk-pages", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-teil-h", children: "\u0635\u0641\u062d\u0627\u062a \u0645\u0644\u0632\u0645\u0629 A1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-teil-h", children: "\u0635\u0641\u062d\u0627\u062a \u0627\u0644\u0645\u0644\u0632\u0645\u0629" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "vk-qhint vk-pages-prog", children: [
           "\u062E\u0644\u0635\u062A ",
           pagesDone,
@@ -18654,17 +18659,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " \u0635\u0641\u062D\u0629 \u2713"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "vk-qhint", children: "\u0646\u0641\u0633 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0645\u0644\u0632\u0645\u0629 \u0627\u0644\u0645\u0637\u0628\u0648\u0639\u0629\u060c \u0628\u0623\u0631\u0642\u0627\u0645 \u0635\u0641\u062d\u0627\u062a\u0647\u0627. \u062f\u0648\u0633 \u0639\u0644\u0649 \u0635\u0641\u062d\u0629 \u062a\u0634\u0648\u0641 \u0643\u0644\u0645\u0627\u062a\u0647\u0627 \u0628\u0646\u0641\u0633 \u0627\u0644\u0646\u0637\u0642 \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646." }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-tiles", children: PAGE_NUMS.map((p2) => {
-          const dn = pg.set.has("p" + p2);
-          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-tile" + (dn ? " is-done" : ""), onClick: () => setPageSel(p2), "aria-label": `\u0635\u0641\u062D\u0629 ${p2}` + (dn ? "\u060C \u062E\u0644\u0635\u062A" : ""), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-tile-n", children: p2 }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-tile-c", children: [
-              (byPage.get(p2) || []).length,
-              " W."
-            ] }),
-            dn && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-tile-ok", "aria-hidden": "true", children: "\u2713" })
-          ] }, p2);
-        }) })
+        [1, 2].map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "vk-qhint vk-ltiles-h", children: [
+            TEIL_LEVEL[t],
+            " \xB7 \u0635\u0641\u062D\u0629 ",
+            t === 1 ? "\u20662\u201334\u2069" : "\u206635\u201362\u2069"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-tiles", children: PAGE_NUMS.filter((p2) => PAGE_TEIL(p2) === t).map((p2) => {
+            const dn = pg.set.has("p" + p2);
+            return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-tile" + (dn ? " is-done" : ""), onClick: () => setPageSel(p2), "aria-label": `\u0635\u0641\u062D\u0629 ${p2}` + (dn ? "\u060C \u062E\u0644\u0635\u062A" : ""), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-tile-n", children: p2 }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "vk-tile-c", children: [
+                (byPage.get(p2) || []).length,
+                " W."
+              ] }),
+              dn && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "vk-tile-ok", "aria-hidden": "true", children: "\u2713" })
+            ] }, p2);
+          }) })
+        ] }, t))
       ] });
     }
     const list = (byPage.get(pageSel) || []).slice().sort((a, b) => {
@@ -18685,7 +18697,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("small", { children: [
               list.length,
-              " \u0643\u0644\u0645\u0629 \xB7 \u0645\u0644\u0632\u0645\u0629 A1"
+              " \u0643\u0644\u0645\u0629 \xB7 ",
+              TEIL_LEVEL[PAGE_TEIL(pageSel)]
             ] })
           ] })
         ] })
@@ -18830,7 +18843,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }),
           searching ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SearchResults, { q: query, p, h: h2, open: openLesson }) : wordsView === "pages" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PageWords, { p, h: h2, pageSel, setPageSel, pg }) : [1, 2].map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-teil", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "vk-teil-h", children: [
-              "Teil ",
+              TEIL_LEVEL[t],
+              " \xB7 Teil ",
               t
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "vk-tiles", children: lessons.filter((l2) => l2.teil === t).map((l2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "vk-tile" + (d.done.has(l2.file) ? " is-done" : ""), onClick: () => go2(l2.file), "aria-label": `Lektion ${l2.num}${d.done.has(l2.file) ? ", \u062E\u0644\u0635" : ""}`, children: [
