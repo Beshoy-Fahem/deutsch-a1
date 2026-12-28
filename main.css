@@ -6558,3 +6558,27 @@ input.vk-search::-webkit-search-decoration {
 .vk-pages-prog {
   margin: -4px 0 10px;
 }
+
+/* writing tab: the book's Redemittel as chips */
+.vk-wchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+  direction: ltr;
+}
+.vk-wchip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #dfe5ff;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 13px;
+  line-height: 1.3;
+}
+[data-theme="dark"] .vk-wchip {
+  border-color: #333a5c;
+  background: #1c2133;
+  color: #c7d2fe;
+}
