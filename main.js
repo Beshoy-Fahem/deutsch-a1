@@ -13691,7 +13691,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "1.1",
           de: "Konjugation der Verben",
           ar: "\u062A\u0635\u0631\u064A\u0641 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0641\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639",
-          vids: [{ id: "IowuDehrLFk", label: "Lesson 14 — Regelmäßige Verben" }],
+          vids: [{ id: "RtHwWVEIl4Q", label: "2/ Konjugation der Verben" }],
           body: [
             "\u0627\u0644\u0641\u0639\u0644 \u0641\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0628\u064A\u062A\u0635\u0631\u0651\u0641 \u062D\u0633\u0628 \u0627\u0644\u0634\u062E\u0635: ich lerne, du lernst, er/sie/es lernt, wir lernen, ihr lernt, sie/Sie lernen.",
             "\u0644\u0648 \u062C\u0630\u0631 \u0627\u0644\u0641\u0639\u0644 \u0628\u064A\u062E\u0644\u0635 \u0628\u0640 -t \u0623\u0648 -d \u0628\u0646\u0632\u0648\u0651\u062F e: du arbeitest, er arbeitet, ihr arbeitet.",
@@ -13708,7 +13708,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "1.2",
           de: "Personalpronomen",
           ar: "\u0627\u0644\u0636\u0645\u0627\u0626\u0631 \u0627\u0644\u0634\u062E\u0635\u064A\u0629",
-          vids: [{ id: "hY4lHC6YZuQ", label: "Lesson 11 — Personalpronomen" }],
+          vids: [{ id: "1ZDiUMzzppo", label: "1/ Personalpronomen" }],
           body: [
             "ich = \u0623\u0646\u0627 \xB7 du = \u0625\u0646\u062A/\u0625\u0646\u062A\u064A \xB7 er = \u0647\u0648 \xB7 sie = \u0647\u064A \xB7 es = \u0647\u0648/\u0647\u064A (\u0644\u0644\u0645\u062D\u0627\u064A\u062F) \xB7 wir = \u0625\u062D\u0646\u0627 \xB7 ihr = \u0625\u0646\u062A\u0648\u0627 \xB7 sie = \u0647\u0645 \xB7 Sie = \u062D\u0636\u0631\u062A\u0643 (\u0631\u0633\u0645\u064A).",
             "Sie (\u0628\u0627\u0644\u0643\u0627\u0628\u064A\u062A\u0627\u0644) \u0644\u0644\u0631\u0633\u0645\u064A\u060C \u0648\u0628\u062A\u0628\u0642\u0649 \u0645\u0639\u0627\u0647\u0627 \u0646\u0641\u0633 \u062A\u0635\u0631\u064A\u0641 sie: Woher kommen Sie?",
@@ -13724,7 +13724,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "1.3",
           de: "Satzbau: Aussagesatz",
           ar: "\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062E\u0628\u0631\u064A\u0629",
-          vids: [{ id: "n6db5VSUm2o", label: "Lesson 9 — Satzstruktur 1" }],
+          vids: [{ id: "WuMymzl83W0", label: "28/ Der Satzbau" }],
           body: [
             "\u0641\u064A \u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062E\u0628\u0631\u064A\u0629 \u0627\u0644\u0641\u0639\u0644 \u062F\u0627\u064A\u0645\u0627\u064B \u0641\u064A \u0627\u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u062A\u0627\u0646\u064A: Ich hei\xDFe Ahmed. \xB7 Heute arbeite ich.",
             "\u0644\u0648 \u0628\u062F\u0623\u062A \u0628\u0638\u0631\u0641 \u0632\u0645\u0646\u060C \u0627\u0644\u0641\u0627\u0639\u0644 \u0628\u064A\u064A\u062C\u064A \u0628\u0639\u062F \u0627\u0644\u0641\u0639\u0644: Heute lerne ich Deutsch.",
@@ -13740,7 +13740,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "1.4",
           de: "Fragen: Ja/Nein-Fragen und W-Fragen",
           ar: "\u0627\u0644\u0623\u0633\u0626\u0644\u0629: \u0623\u0633\u0626\u0644\u0629 \u0646\u0639\u0645/\u0644\u0627 \u0648\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0627\u0633\u062A\u0641\u0647\u0627\u0645",
-          vids: [{ id: "jKTtQb6qJgY", label: "Lesson 29 — W-Fragen" }, { id: "ZNc0y2Dy5N8", label: "Lesson 10 — Satzstruktur 2" }],
+          vids: [{ id: "yHSbESxHvD8", label: "9/ Ja/Nein-Frage" }, { id: "TiDPpRI11Ks", label: "4/ Question Words" }],
           body: [
             "\u0633\u0624\u0627\u0644 \u0646\u0639\u0645/\u0644\u0627: \u0627\u0644\u0641\u0639\u0644 \u0628\u064A\u064A\u062C\u064A \u0641\u064A \u0627\u0644\u0623\u0648\u0644: Kommst du? \xB7 Hei\xDFt du Ahmed?",
             "\u0633\u0624\u0627\u0644 \u0627\u0633\u062A\u0641\u0647\u0627\u0645: \u0623\u062F\u0627\u0629 \u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0623\u0648\u0644 \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0644\u0641\u0639\u0644 \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0644\u0641\u0627\u0639\u0644: Wie hei\xDFt du? \xB7 Woher kommen Sie?",
@@ -13763,7 +13763,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "2.1",
           de: "Bestimmter Artikel: der, die, das",
           ar: "\u0623\u062F\u0627\u0629 \u0627\u0644\u062A\u0639\u0631\u064A\u0641",
-          vids: [{ id: "b2feLAJX9gI", label: "Lesson 19 — Bestimmte Artikel" }],
+          vids: [{ id: "kU6SXJ7X0JI", label: "5/ Der Das Die" }],
           body: [
             "\u0643\u0644 \u0627\u0633\u0645 \u0641\u064A \u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A \u0644\u064A\u0647 \u0623\u062F\u0627\u0629: der (\u0645\u0630\u0643\u0631) \xB7 die (\u0645\u0624\u0646\u062B) \xB7 das (\u0645\u062D\u0627\u064A\u062F).",
             "\u0627\u0644\u062C\u0645\u0639 \u062F\u0627\u064A\u0645\u0627\u064B die: der Tisch \u2192 die Tische.",
@@ -13779,7 +13779,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "2.2",
           de: "Unbestimmter und negativer Artikel: ein/eine, kein/keine",
           ar: "\u0623\u062F\u0627\u0629 \u0627\u0644\u0646\u0643\u0631\u0629 \u0648\u0627\u0644\u0646\u0641\u064A",
-          vids: [{ id: "4M6PN4yfwgI", label: "Lesson 20 — Unbestimmte Artikel" }, { id: "LULFzldtkyk", label: "Lesson 21 — Negative Artikel" }],
+          vids: [{ id: "23NNNRCYAPY", label: "7/ Unbestimmter Artikel" }, { id: "gtRKsg6rYuI", label: "11/ Negation: kein und nicht" }],
           body: [
             "ein \u0644\u0644\u0645\u0630\u0643\u0631 \u0648\u0627\u0644\u0645\u062D\u0627\u064A\u062F\u060C eine \u0644\u0644\u0645\u0624\u0646\u062B: ein Tisch, ein Buch, eine Lampe.",
             "\u0627\u0644\u0646\u0641\u064A: kein \u0644\u0644\u0645\u0630\u0643\u0631 \u0648\u0627\u0644\u0645\u062D\u0627\u064A\u062F\u060C keine \u0644\u0644\u0645\u0624\u0646\u062B \u0648\u0627\u0644\u062C\u0645\u0639: kein Tisch, keine Lampe, keine Kinder.",
@@ -13795,7 +13795,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "2.3",
           de: "Possessivartikel: mein, dein, sein, ihr",
           ar: "\u0636\u0645\u0627\u0626\u0631 \u0627\u0644\u0645\u0644\u0643\u064A\u0629",
-          vids: [{ id: "sBUR0Q9ZTN4", label: "Lesson 24 — Possessivartikel" }],
+          vids: [{ id: "ZcnBrvlHlg4", label: "17/ Possessivartikel" }],
           body: [
             "mein (\u0628\u062A\u0627\u0639\u064A) \xB7 dein (\u0628\u062A\u0627\u0639\u0643) \xB7 sein (\u0628\u062A\u0627\u0639\u0647) \xB7 ihr (\u0628\u062A\u0627\u0639\u0647\u0627) \xB7 unser (\u0628\u062A\u0627\u0639\u0646\u0627) \xB7 euer (\u0628\u062A\u0627\u0639\u0643\u0645) \xB7 ihr (\u0628\u062A\u0627\u0639\u0647\u0645) \xB7 Ihr (\u0628\u062A\u0627\u0639 \u062D\u0636\u0631\u062A\u0643).",
             "\u0645\u0639 \u0627\u0644\u0645\u0624\u0646\u062B \u0648\u0627\u0644\u062C\u0645\u0639 \u0628\u0646\u0632\u0648\u0651\u062F e: meine Mutter, deine Kinder.",
@@ -13834,7 +13834,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "3.1",
           de: "Nomen und Artikel: Akkusativ",
           ar: "\u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0641\u0639\u0648\u0644 (Akkusativ)",
-          vids: [{ id: "p4whuXE_f94", label: "Lesson 26 — Akkusativ" }],
+          vids: [{ id: "IH4__9ImV-k", label: "10/ Akkusativ" }],
           body: [
             "\u0641\u064A \u0627\u0644\u0640 Akkusativ \u0627\u0644\u0645\u0630\u0643\u0631 \u0628\u0633 \u0628\u064A\u062A\u063A\u064A\u0651\u0631: der \u2192 den \xB7 ein \u2192 einen \xB7 kein \u2192 keinen \xB7 mein \u2192 meinen.",
             "\u0627\u0644\u0645\u0624\u0646\u062B \u0648\u0627\u0644\u0645\u062D\u0627\u064A\u062F \u0648\u0627\u0644\u062C\u0645\u0639 \u0645\u0628\u064A\u062A\u063A\u064A\u0651\u0631\u0634: die Lampe, das Buch, die Kinder.",
@@ -13850,7 +13850,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "3.2",
           de: "Verben: m\xF6chte",
           ar: "\u0627\u0644\u0641\u0639\u0644 m\xF6chte (\u0639\u0627\u064A\u0632)",
-          vids: [{ id: "aS5ZdypKsZE", label: "Lesson 28 — möchten" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "m\xF6chte \u062A\u0635\u0631\u064A\u0641\u0647: ich m\xF6chte, du m\xF6chtest, er/sie/es m\xF6chte, wir m\xF6chten, ihr m\xF6chtet, sie/Sie m\xF6chten.",
             "\u0628\u0646\u0633\u062A\u062E\u062F\u0645\u0647 \u0644\u0644\u062A\u0623\u062F\u0628 \u0641\u064A \u0627\u0644\u0637\u0644\u0628: Ich m\xF6chte einen Kaffee, bitte.",
@@ -13866,7 +13866,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "3.3",
           de: "Satzbau: Angaben im Satz",
           ar: "\u0645\u0643\u0627\u0646 \u0627\u0644\u0638\u0631\u0648\u0641 \u0641\u064A \u0627\u0644\u062C\u0645\u0644\u0629",
-          vids: [{ id: "ZNc0y2Dy5N8", label: "Lesson 10 — Satzstruktur 2" }],
+          vids: [{ id: "WuMymzl83W0", label: "28/ Der Satzbau" }],
           body: [
             "\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u063A\u0627\u0644\u0628: \u0641\u0627\u0639\u0644 + \u0641\u0639\u0644 + \u0632\u0645\u0627\u0646 + \u0645\u0643\u0627\u0646: Ich fahre heute nach Berlin.",
             "\u0627\u0644\u0632\u0645\u0627\u0646 \u0628\u064A\u064A\u062C\u064A \u0642\u0628\u0644 \u0627\u0644\u0645\u0643\u0627\u0646: Wir treffen uns um acht im Caf\xE9.",
@@ -13882,7 +13882,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "3.4",
           de: "Pr\xE4teritum von sein: war",
           ar: "\u0627\u0644\u0645\u0627\u0636\u064A \u0645\u0646 sein: war",
-          vids: [{ id: "nmyEEsPEv-k", label: "Lesson 41 — war oder hatte" }],
+          vids: [{ id: "ekfm0Cl3URQ", label: "24/ war oder hatte?" }],
           body: [
             "war = \u0643\u0627\u0646: ich war, du warst, er/sie/es war, wir waren, ihr wart, sie/Sie waren.",
             "\u0628\u0646\u0633\u062A\u062E\u062F\u0645\u0647 \u0644\u0644\u062D\u0643\u0627\u064A\u0629 \u0639\u0646 \u062D\u0627\u062C\u0629 \u062D\u0635\u0644\u062A: Gestern war ich in der Stadt.",
@@ -13905,7 +13905,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "4.1",
           de: "Verben: k\xF6nnen",
           ar: "\u0627\u0644\u0641\u0639\u0644 k\xF6nnen (\u064A\u0642\u062F\u0631)",
-          vids: [{ id: "aS5ZdypKsZE", label: "Lesson 28 — Modalverben" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "k\xF6nnen: ich kann, du kannst, er/sie/es kann, wir k\xF6nnen, ihr k\xF6nnt, sie/Sie k\xF6nnen.",
             "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u062A\u0627\u0646\u064A \u0628\u064A\u0631\u0648\u062D \u0644\u0622\u062E\u0631 \u0627\u0644\u062C\u0645\u0644\u0629 \u0641\u064A \u0635\u064A\u063A\u0629 \u0627\u0644\u0645\u0635\u062F\u0631: Ich kann heute nicht kommen.",
@@ -13921,7 +13921,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "4.2",
           de: "Verben mit Pr\xE4fix: trennbare Verben",
           ar: "\u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0645\u0646\u0641\u0635\u0644\u0629",
-          vids: [{ id: "le-mSvX_Ekk", label: "Lesson 37 — Trennbare Verben" }],
+          vids: [{ id: "xRdSNE1WBhw", label: "19/ Separable Verbs" }],
           body: [
             "\u0623\u0641\u0639\u0627\u0644 \u0632\u064A aufstehen, einkaufen, anfangen, mitkommen: \u0627\u0644\u0633\u0627\u0628\u0642\u0629 (auf-, ein-, an-, mit-) \u0628\u062A\u0641\u0635\u0644 \u0648\u062A\u0631\u0648\u062D \u0622\u062E\u0631 \u0627\u0644\u062C\u0645\u0644\u0629.",
             "Ich stehe um sechs Uhr auf. \xB7 Ich kaufe im Supermarkt ein. \xB7 Der Kurs f\xE4ngt um neun an.",
@@ -13937,7 +13937,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "4.3",
           de: "Satzbau: Satzklammer mit Modalverben",
           ar: "\u062A\u0631\u0643\u064A\u0628\u0629 \u0627\u0644\u062C\u0645\u0644\u0629 \u0645\u0639 \u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0642\u062F\u0631\u0629",
-          vids: [{ id: "aS5ZdypKsZE", label: "Lesson 28 — Modalverben" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "\u0645\u0639 k\xF6nnen, m\xFCssen, wollen, m\xF6chten, d\xFCrfen, sollen \u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u0645\u0635\u0631\u0651\u0641 \u0641\u064A \u0627\u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u062A\u0627\u0646\u064A \u0648\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u0623\u0635\u0644\u064A \u0641\u064A \u0627\u0644\u0622\u062E\u0631.",
             "Ich muss heute lange arbeiten. \xB7 Sie will nach Hause gehen.",
@@ -13953,7 +13953,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "4.4",
           de: "Temporalangaben",
           ar: "\u0638\u0631\u0648\u0641 \u0627\u0644\u0632\u0645\u0646",
-          vids: [{ id: "MQhR0AMNr_U", label: "Lesson 22 — Uhrzeit offiziell" }, { id: "svbe7Q0FJlI", label: "Lesson 23 — Uhrzeit inoffiziell" }],
+          vids: [{ id: "OpVYYSRzqNw", label: "18/ Die Uhrzeit" }],
           body: [
             "\u0627\u0644\u0633\u0627\u0639\u0629: um 8 Uhr \xB7 \u0627\u0644\u064A\u0648\u0645: am Montag \xB7 \u0627\u0644\u0634\u0647\u0631/\u0627\u0644\u0641\u0635\u0644: im Januar, im Sommer \xB7 \u0627\u0644\u0633\u0646\u0629: 2026 (\u0645\u0646 \u063A\u064A\u0631 \u062D\u0631\u0641).",
             "\u0627\u0644\u0645\u062F\u0629: von acht bis f\xFCnf \xB7 ab acht Uhr (\u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0629 8).",
@@ -13977,7 +13977,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "5.1",
           de: "Verben: m\xF6gen",
           ar: "\u0627\u0644\u0641\u0639\u0644 m\xF6gen (\u064A\u062D\u0628)",
-          vids: [{ id: "ClJUVsjoDM8", label: "Lesson 52 — Gefallen und Missfallen" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "m\xF6gen: ich mag, du magst, er/sie/es mag, wir m\xF6gen, ihr m\xF6gt, sie/Sie m\xF6gen.",
             "\u0628\u0646\u0633\u062A\u062E\u062F\u0645\u0647 \u0644\u0644\u062D\u0628 \u0648\u0627\u0644\u062A\u0641\u0636\u064A\u0644: Ich mag Fisch. \xB7 Magst du Kaffee?",
@@ -13993,7 +13993,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "5.2",
           de: "Komposita",
           ar: "\u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0645\u0631\u0643\u0628\u0629",
-          vids: [],
+          vids: [{ id: "T0tK0YQVLBg", label: "16/ Komposita" }],
           body: [
             "\u0628\u0646\u0631\u0643\u0651\u0628 \u0643\u0644\u0645\u062A\u064A\u0646 \u0648\u0646\u0639\u0645\u0644 \u0643\u0644\u0645\u0629 \u0648\u0627\u062D\u062F\u0629: die K\xFCche + der Tisch = der K\xFCchentisch.",
             "\u0627\u0644\u0623\u062F\u0627\u0629 \u0628\u062A\u0627\u0639\u0629 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0647\u064A \u0623\u062F\u0627\u0629 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0623\u062E\u064A\u0631\u0629: das Haus + die T\xFCr = die Haust\xFCr.",
@@ -14009,7 +14009,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "5.3",
           de: "Nomen mit Adjektiven ohne Artikel",
           ar: "\u0627\u0644\u0627\u0633\u0645 \u0645\u0639 \u0627\u0644\u0635\u0641\u0629 \u0645\u0646 \u063A\u064A\u0631 \u0623\u062F\u0627\u0629",
-          vids: [{ id: "PARun113NuA", label: "Lesson 17 — Adjektive" }],
+          vids: [],
           body: [
             "\u0644\u0648 \u0645\u0641\u064A\u0634 \u0623\u062F\u0627\u0629 \u0642\u0628\u0644 \u0627\u0644\u0635\u0641\u0629\u060C \u0627\u0644\u0635\u0641\u0629 \u0628\u062A\u0627\u062E\u062F \u0646\u0647\u0627\u064A\u0629 \u0642\u0648\u064A\u0629 \u0628\u062A\u0628\u064A\u0651\u0646 \u0627\u0644\u062D\u0627\u0644\u0629 \u0648\u0627\u0644\u062C\u0646\u0633: frisches Brot, guter Wein, kalte Milch.",
             "\u0645\u0630\u0643\u0631: guter K\xE4se \xB7 \u0645\u0624\u0646\u062B: gute Suppe \xB7 \u0645\u062D\u0627\u064A\u062F: frisches Brot \xB7 \u062C\u0645\u0639: frische Tomaten.",
@@ -14025,7 +14025,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "5.4",
           de: "Negation: nicht und kein",
           ar: "\u0627\u0644\u0646\u0641\u064A \u0628\u0640 nicht \u0648 kein",
-          vids: [{ id: "LULFzldtkyk", label: "Lesson 21 — Negative Artikel" }],
+          vids: [{ id: "gtRKsg6rYuI", label: "11/ Negation: kein und nicht" }],
           body: [
             "kein/keine \u0628\u0646\u0646\u0641\u064A \u0628\u064A\u0647\u0627 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0644\u064A \u0645\u0639\u0627\u0647 ein \u0623\u0648 \u0645\u0646 \u063A\u064A\u0631 \u0623\u062F\u0627\u0629: Ich habe kein Geld. \xB7 Das ist keine gute Idee.",
             "nicht \u0628\u0646\u0646\u0641\u064A \u0628\u064A\u0647\u0627 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0648\u0627\u0644\u0635\u0641\u0627\u062A \u0648\u0627\u0644\u0638\u0631\u0648\u0641: Ich arbeite nicht. \xB7 Das ist nicht gut.",
@@ -14048,7 +14048,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "6.1",
           de: "Verben: Perfekt mit haben und sein",
           ar: "\u0627\u0644\u0645\u0627\u0636\u064A \u0627\u0644\u062A\u0627\u0645 \u0645\u0639 haben \u0648 sein",
-          vids: [{ id: "qX4aVgbD6YY", label: "Lesson 44 — Perfekt 1" }, { id: "4XXtiNfuwhY", label: "Lesson 45 — Perfekt 2" }],
+          vids: [{ id: "XWae9lpnT6s", label: "22/ Das Perfekt" }, { id: "PQN4jB-h2kY", label: "23/ haben oder sein im Perfekt" }],
           body: [
             "\u0627\u0644\u0640 Perfekt = haben/sein (\u0645\u0635\u0631\u0651\u0641 \u0641\u064A \u0627\u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u062A\u0627\u0646\u064A) + Partizip II \u0641\u064A \u0627\u0644\u0622\u062E\u0631: Ich habe gelernt. \xB7 Ich bin gefahren.",
             "\u0645\u0639\u0638\u0645 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0628\u062A\u0627\u062E\u062F haben.",
@@ -14064,7 +14064,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "6.2",
           de: "Partizip II",
           ar: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0641\u0639\u0648\u0644 (\u0627\u0644\u062A\u0635\u0631\u064A\u0641 \u0627\u0644\u062A\u0627\u0644\u062A)",
-          vids: [{ id: "PqboPq6pSUU", label: "Lesson 46 — Perfekt 3" }],
+          vids: [{ id: "XWae9lpnT6s", label: "22/ Das Perfekt" }],
           body: [
             "\u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0639\u0627\u062F\u064A\u0629: ge- + \u0627\u0644\u062C\u0630\u0631 + -t: lernen \u2192 gelernt, machen \u2192 gemacht, arbeiten \u2192 gearbeitet.",
             "\u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0634\u0627\u0630\u0629: ge- + \u062C\u0630\u0631 \u0645\u062A\u063A\u064A\u0651\u0631 + -en: gehen \u2192 gegangen, essen \u2192 gegessen, trinken \u2192 getrunken, sprechen \u2192 gesprochen.",
@@ -14081,7 +14081,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "6.3",
           de: "Pr\xE4teritum von haben: hatte",
           ar: "\u0627\u0644\u0645\u0627\u0636\u064A \u0645\u0646 haben: hatte",
-          vids: [{ id: "nmyEEsPEv-k", label: "Lesson 41 — war oder hatte" }],
+          vids: [{ id: "ekfm0Cl3URQ", label: "24/ war oder hatte?" }],
           body: [
             "hatte = \u0643\u0627\u0646 \u0639\u0646\u062F\u0647: ich hatte, du hattest, er/sie/es hatte, wir hatten, ihr hattet, sie/Sie hatten.",
             "\u0628\u0646\u0633\u062A\u062E\u062F\u0645\u0647 \u0641\u064A \u0627\u0644\u062D\u0643\u0627\u064A\u0629 \u0645\u0639 war: Gestern hatte ich keine Zeit.",
@@ -14097,7 +14097,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "6.4",
           de: "Satzverbindungen: und",
           ar: "\u0627\u0644\u0631\u0628\u0637 \u0628\u0640 und",
-          vids: [],
+          vids: [{ id: "Yp1XEXl3uoo", label: "27/ Die Konjunktionen (denn, aber, oder, und)" }],
           body: [
             "und \u0628\u062A\u0631\u0628\u0637 \u062C\u0645\u0644\u062A\u064A\u0646 \u0645\u0646 \u063A\u064A\u0631 \u0645\u0627 \u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u062A\u0631\u062A\u064A\u0628: Ich stehe auf und ich fr\xFChst\xFCcke.",
             "\u0628\u0639\u062F und \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0639\u0627\u062F\u064A: \u0641\u0627\u0639\u0644 + \u0641\u0639\u0644. und \u0645\u0628\u062A\u0627\u062E\u062F\u0634 \u0645\u0643\u0627\u0646 \u0641\u064A \u0627\u0644\u062C\u0645\u0644\u0629 (Position 0).",
@@ -14120,7 +14120,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "7.1",
           de: "Nomen und Artikel: Dativ",
           ar: "\u062D\u0627\u0644\u0629 \u0627\u0644\u062F\u0627\u062A\u064A\u0641",
-          vids: [{ id: "ywhdo-UQjBM", label: "Lesson 32 — Artikel im Dativ" }],
+          vids: [{ id: "_DBXy2-8xyQ", label: "14/ Der Dativ" }],
           body: [
             "\u0641\u064A \u0627\u0644\u0640 Dativ: der \u2192 dem \xB7 das \u2192 dem \xB7 die \u2192 der \xB7 \u0627\u0644\u062C\u0645\u0639 \u2192 den + n \u0641\u064A \u0622\u062E\u0631 \u0627\u0644\u0627\u0633\u0645.",
             "\u0623\u0645\u062B\u0644\u0629: mit dem Bus \xB7 mit der Bahn \xB7 mit dem Auto \xB7 mit den Kindern.",
@@ -14137,7 +14137,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "7.2",
           de: "Possessivartikel im Dativ",
           ar: "\u0636\u0645\u0627\u0626\u0631 \u0627\u0644\u0645\u0644\u0643\u064A\u0629 \u0641\u064A \u0627\u0644\u062F\u0627\u062A\u064A\u0641",
-          vids: [{ id: "-rU7DBOPGXg", label: "Lesson 35 — Possessivartikel im Dativ" }],
+          vids: [],
           body: [
             "\u0641\u064A \u0627\u0644\u0640 Dativ \u0636\u0645\u064A\u0631 \u0627\u0644\u0645\u0644\u0643\u064A\u0629 \u0628\u064A\u0627\u062E\u062F -em \u0644\u0644\u0645\u0630\u0643\u0631 \u0648\u0627\u0644\u0645\u062D\u0627\u064A\u062F \u0648 -er \u0644\u0644\u0645\u0624\u0646\u062B: mit meinem Bruder \xB7 mit meiner Schwester.",
             "\u0627\u0644\u062C\u0645\u0639: mit meinen Eltern.",
@@ -14153,7 +14153,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "7.3",
           de: "Lokalangaben: Richtungen",
           ar: "\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0627\u062A\u062C\u0627\u0647",
-          vids: [{ id: "JsH6DAh0Pqw", label: "Lesson 40 — Wegbeschreibung" }],
+          vids: [{ id: "QgZsY9DQAqA", label: "33/ Two-way prepositions" }],
           body: [
             "\u0644\u0644\u0645\u062F\u0646 \u0648\u0627\u0644\u062F\u0648\u0644: nach \u2014 nach Berlin, nach Italien.",
             "\u0644\u0644\u0623\u0645\u0627\u0643\u0646 \u0627\u0644\u0642\u0631\u064A\u0628\u0629 \u0648\u0627\u0644\u0623\u0634\u062E\u0627\u0635: zu \u2014 zum Arzt, zur Schule, zu Anna (zu + dem = zum\u060C zu + der = zur).",
@@ -14170,7 +14170,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "7.4",
           de: "Verben: wollen",
           ar: "\u0627\u0644\u0641\u0639\u0644 wollen (\u0639\u0627\u064A\u0632)",
-          vids: [{ id: "aS5ZdypKsZE", label: "Lesson 28 — Modalverben" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "wollen: ich will, du willst, er/sie/es will, wir wollen, ihr wollt, sie/Sie wollen.",
             "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u062A\u0627\u0646\u064A \u0641\u064A \u0622\u062E\u0631 \u0627\u0644\u062C\u0645\u0644\u0629: Ich will nach Berlin fahren.",
@@ -14193,7 +14193,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "8.1",
           de: "Satzverbindungen: denn",
           ar: "\u0627\u0644\u0631\u0628\u0637 \u0628\u0640 denn (\u0644\u0623\u0646)",
-          vids: [],
+          vids: [{ id: "Yp1XEXl3uoo", label: "27/ Die Konjunktionen (denn, aber, oder, und)" }],
           body: [
             "denn = \u0644\u0623\u0646\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0639\u0627\u062F\u064A: \u0641\u0627\u0639\u0644 + \u0641\u0639\u0644.",
             "Ich bleibe zu Hause, denn ich bin krank.",
@@ -14209,7 +14209,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "8.2",
           de: "Adjektive: Deklination Nominativ und Akkusativ",
           ar: "\u062A\u0635\u0631\u064A\u0641 \u0627\u0644\u0635\u0641\u0629",
-          vids: [{ id: "PARun113NuA", label: "Lesson 17 — Adjektive" }],
+          vids: [],
           body: [
             "\u0645\u0639 \u0623\u062F\u0627\u0629 \u0627\u0644\u062A\u0639\u0631\u064A\u0641: der gute Wein \xB7 die gute Suppe \xB7 das gute Brot \xB7 die guten Tomaten.",
             "\u0641\u064A Akkusativ: den guten Wein \xB7 die gute Suppe \xB7 das gute Brot \xB7 die guten Tomaten.",
@@ -14242,7 +14242,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "8.4",
           de: "Verben: m\xFCssen",
           ar: "\u0627\u0644\u0641\u0639\u0644 m\xFCssen (\u0644\u0627\u0632\u0645)",
-          vids: [{ id: "aS5ZdypKsZE", label: "Lesson 28 — Modalverben" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "m\xFCssen: ich muss, du musst, er/sie/es muss, wir m\xFCssen, ihr m\xFCsst, sie/Sie m\xFCssen.",
             "\u0627\u0644\u0645\u0635\u062F\u0631 \u0641\u064A \u0627\u0644\u0622\u062E\u0631: Ich muss heute arbeiten.",
@@ -14258,7 +14258,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "8.5",
           de: "Frage- und Demonstrativartikel: dieser, welcher",
           ar: "\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u0625\u0634\u0627\u0631\u0629 \u0648\u0627\u0644\u0627\u0633\u062A\u0641\u0647\u0627\u0645",
-          vids: [{ id: "VI3VNRWKHiw", label: "Lesson 53 — welch-" }, { id: "w_LJT0FZTYE", label: "Lesson 54 — dies-" }],
+          vids: [{ id: "8VwFsXq3n4g", label: "29/ Demonstrativ- und Frageartikel (dieser, welcher)" }],
           body: [
             "dieser = \u062F\u0647/\u062F\u064A: dieser Pullover, diese Jacke, dieses Hemd, diese Schuhe.",
             "welcher = \u0623\u0646\u0647\u064A: Welcher Pullover gef\xE4llt dir? \xB7 Welche Farbe magst du?",
@@ -14281,7 +14281,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "9.1",
           de: "Ordnungszahlen",
           ar: "\u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u062A\u0631\u062A\u064A\u0628\u064A\u0629",
-          vids: [{ id: "l_KjteqzRqE", label: "Lesson 33 — Ordinalzahlen" }],
+          vids: [{ id: "oATW-wdXy08", label: "26/ Die Ordinalzahlen" }],
           body: [
             "\u0627\u0644\u062A\u0627\u0631\u064A\u062E: am ersten Mai, am zweiten Mai, am dritten Mai \u2026 am zwanzigsten Mai.",
             "\u0645\u0646 1 \u0644\u0640 19: -te (erste, zweite, dritte, vierte, f\xFCnfte, siebte, achte) \xB7 \u0645\u0646 20: -ste (zwanzigste, einundzwanzigste).",
@@ -14298,7 +14298,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "9.2",
           de: "Personalpronomen im Akkusativ",
           ar: "\u0627\u0644\u0636\u0645\u0627\u0626\u0631 \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0641\u064A \u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0641\u0639\u0648\u0644",
-          vids: [{ id: "_pQICJjSB-c", label: "Lesson 31 — Personalpronomen Akkusativ" }],
+          vids: [{ id: "5keZI9DjL7c", label: "15/ Personalpronomen (Nominativ, Akkusativ, Dativ)" }],
           body: [
             "mich (\u0646\u064A) \xB7 dich (\u0643) \xB7 ihn (\u0647) \xB7 sie (\u0647\u0627) \xB7 es (\u0647/\u0647\u0627 \u0644\u0644\u0645\u062D\u0627\u064A\u062F) \xB7 uns (\u0646\u0627) \xB7 euch (\u0643\u0648\u0627) \xB7 sie/Sie (\u0647\u0645/\u062D\u0636\u0631\u062A\u0643).",
             "Ich rufe dich morgen an. \xB7 Kannst du mir helfen? \u2014 \u0644\u0627: Kannst du mir helfen\u061F mir \u062F\u064A Dativ.",
@@ -14314,7 +14314,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "9.3",
           de: "Temporalangaben: Termine",
           ar: "\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F",
-          vids: [{ id: "bIUOSQZGVZ8", label: "Lesson 50 — Verabredungen" }],
+          vids: [{ id: "OpVYYSRzqNw", label: "18/ Die Uhrzeit" }],
           body: [
             "am + \u0627\u0644\u062A\u0627\u0631\u064A\u062E/\u0627\u0644\u064A\u0648\u0645: am Montag, am 5. Mai \xB7 um + \u0627\u0644\u0633\u0627\u0639\u0629: um 14 Uhr.",
             "von \u2026 bis: von 9 bis 12 Uhr \xB7 ab: ab Montag (\u0645\u0646 \u064A\u0648\u0645 \u0627\u0644\u0627\u062B\u0646\u064A\u0646).",
@@ -14338,7 +14338,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "10.1",
           de: "Verben: sollen",
           ar: "\u0627\u0644\u0641\u0639\u0644 sollen (\u0627\u0644\u0645\u0641\u0631\u0648\u0636)",
-          vids: [{ id: "aS5ZdypKsZE", label: "Lesson 28 — Modalverben" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "sollen: ich soll, du sollst, er/sie/es soll, wir sollen, ihr sollt, sie/Sie sollen.",
             "\u0628\u0646\u0633\u062A\u062E\u062F\u0645\u0647 \u0644\u0644\u0646\u0635\u064A\u062D\u0629 \u0623\u0648 \u0627\u0644\u0648\u0627\u062C\u0628: Du sollst mehr schlafen. \xB7 Der Arzt sagt, ich soll Sport machen.",
@@ -14354,7 +14354,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "10.2",
           de: "Imperativ",
           ar: "\u0635\u064A\u063A\u0629 \u0627\u0644\u0623\u0645\u0631",
-          vids: [{ id: "2b44fRJYg5Y", label: "Lesson 39 — Imperativ" }],
+          vids: [{ id: "LAdzTbjQRXI", label: "21/ The Imperative" }],
           body: [
             "\u0645\u0639 du: \u0628\u0646\u0634\u064A\u0644 -st \u0648\u0646\u0634\u064A\u0644 du: Komm! \xB7 Mach! \xB7 Trink! \u2014 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0644\u064A \u0641\u064A\u0647\u0627 e/i \u0628\u062A\u063A\u064A\u0651\u0631: Sprich! \xB7 Iss! \xB7 Nimm!",
             "\u0645\u0639 ihr: \u0632\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0645\u0646 \u063A\u064A\u0631 ihr: Kommt! \xB7 Macht! \xB7 Trinkt!",
@@ -14372,7 +14372,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "10.3",
           de: "Satzverbindungen: oder, aber",
           ar: "\u0627\u0644\u0631\u0628\u0637 \u0628\u0640 oder \u0648 aber",
-          vids: [],
+          vids: [{ id: "Yp1XEXl3uoo", label: "27/ Die Konjunktionen (denn, aber, oder, und)" }],
           body: [
             "oder = \u0623\u0648: M\xF6chtest du Tee oder Kaffee?",
             "aber = \u0644\u0643\u0646: Ich m\xF6chte kommen, aber ich habe keine Zeit.",
@@ -14412,7 +14412,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "11.2",
           de: "Lokalangaben: Ortsangaben",
           ar: "\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0645\u0643\u0627\u0646",
-          vids: [{ id: "JsH6DAh0Pqw", label: "Lesson 40 — Wegbeschreibung" }],
+          vids: [{ id: "QgZsY9DQAqA", label: "33/ Two-way prepositions" }],
           body: [
             "\u0627\u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u062B\u0627\u0628\u062A: in + Dativ \u2014 in der Stadt, im Haus, in den Bergen.",
             "Wechselpr\xE4positionen: in, an, auf, \xFCber, unter, vor, hinter, neben, zwischen \u2014 Wohin? + Akkusativ \xB7 Wo? + Dativ.",
@@ -14429,7 +14429,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "11.3",
           de: "Verben: d\xFCrfen",
           ar: "\u0627\u0644\u0641\u0639\u0644 d\xFCrfen (\u0645\u0633\u0645\u0648\u062D)",
-          vids: [{ id: "aS5ZdypKsZE", label: "Lesson 28 — Modalverben" }],
+          vids: [{ id: "qk8r2vQlbiE", label: "12/ Modalverben" }],
           body: [
             "d\xFCrfen: ich darf, du darfst, er/sie/es darf, wir d\xFCrfen, ihr d\xFCrft, sie/Sie d\xFCrfen.",
             "\u0628\u0646\u0633\u062A\u062E\u062F\u0645\u0647 \u0644\u0644\u0625\u0630\u0646 \u0648\u0627\u0644\u0645\u0646\u0639: Hier darf man nicht rauchen. \xB7 Darf ich mitkommen?",
@@ -14445,7 +14445,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "11.4",
           de: "Personalpronomen im Dativ",
           ar: "\u0627\u0644\u0636\u0645\u0627\u0626\u0631 \u0627\u0644\u0634\u062E\u0635\u064A\u0629 \u0641\u064A \u0627\u0644\u062F\u0627\u062A\u064A\u0641",
-          vids: [{ id: "_EvcUxsmE6k", label: "Lesson 36 — mir, dir, euch, Ihnen" }],
+          vids: [{ id: "5keZI9DjL7c", label: "15/ Personalpronomen (Nominativ, Akkusativ, Dativ)" }],
           body: [
             "mir (\u0644\u064A) \xB7 dir (\u0644\u0643) \xB7 ihm (\u0644\u0647) \xB7 ihr (\u0644\u0647\u0627) \xB7 ihm (\u0644\u0647/\u0644\u0647\u0627 \u0644\u0644\u0645\u062D\u0627\u064A\u062F) \xB7 uns (\u0644\u0646\u0627) \xB7 euch (\u0644\u0643\u0648\u0627) \xB7 ihnen (\u0644\u0647\u0645) \xB7 Ihnen (\u0644\u062D\u0636\u0631\u062A\u0643).",
             "\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u062F\u0627\u062A\u064A\u0641: helfen, danken, gefallen, geh\xF6ren, schmecken, antworten.",
@@ -14484,7 +14484,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "12.2",
           de: "Pr\xE4teritum der Modalverben",
           ar: "\u0645\u0627\u0636\u064A \u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0642\u062F\u0631\u0629",
-          vids: [{ id: "nmyEEsPEv-k", label: "Lesson 41 — war oder hatte" }],
+          vids: [],
           body: [
             "k\xF6nnen \u2192 konnte \xB7 m\xFCssen \u2192 musste \xB7 wollen \u2192 wollte \xB7 d\xFCrfen \u2192 durfte \xB7 sollen \u2192 sollte \xB7 m\xF6gen \u2192 mochte.",
             "\u0627\u0644\u062A\u0635\u0631\u064A\u0641: ich konnte, du konntest, er/sie/es konnte, wir konnten, ihr konntet, sie/Sie konnten (\u0645\u0641\u064A\u0634 Umlaut \u0641\u064A \u0627\u0644\u0645\u0627\u0636\u064A).",
@@ -14500,7 +14500,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           id: "12.3",
           de: "Gesamtwiederholung: S\xE4tze bauen",
           ar: "\u0645\u0631\u0627\u062C\u0639\u0629 \u0639\u0627\u0645\u0629 \u0644\u062A\u0631\u0643\u064A\u0628 \u0627\u0644\u062C\u0645\u0644",
-          vids: [{ id: "-3TFXzLlJ38", label: "Test Your German — Level A1" }],
+          vids: [],
           body: [
             "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u0645\u0635\u0631\u0651\u0641 \u062F\u0627\u064A\u0645\u0627\u064B \u0641\u064A \u0627\u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u062A\u0627\u0646\u064A \u0641\u064A \u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062E\u0628\u0631\u064A\u0629\u060C \u0648\u0627\u0644\u0645\u0635\u062F\u0631 \u0623\u0648 \u0627\u0644\u0640 Partizip \u0641\u064A \u0627\u0644\u0622\u062E\u0631.",
             "\u0627\u0644\u0640 Perfekt: haben/sein + Partizip II. \xB7 \u0645\u0639 \u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0642\u062F\u0631\u0629: \u0627\u0644\u0645\u0635\u062F\u0631 \u0641\u064A \u0627\u0644\u0622\u062E\u0631.",
